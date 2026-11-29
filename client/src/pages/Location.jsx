@@ -63,7 +63,7 @@ function Location() {
   }, []);
 
   return (
-    <main className="min-h-screen flex flex-col">
+    <main className="min-h-screen flex flex-col bg-accent">
       <PageNav />
 
       <Section>

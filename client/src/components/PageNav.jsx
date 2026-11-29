@@ -12,7 +12,7 @@ function PageNav() {
 
   return (
     <nav className="flex items-center justify-between lg:justify-around bg-[#ad9405] p-2.5">
-      <Logo className="h-[30px] sm:h-[50px]" />
+      <Logo className="h-7.5 sm:h-12.5" />
       <Nav className="items-center gap-16 hidden lg:flex" />
       <div className="flex items-center gap-1">
         <NavLink to="/login">
@@ -29,7 +29,7 @@ function PageNav() {
           </Button>
         </NavLink>
         <Button
-          className="w-[30px] sm:w-12 lg:hidden rounded-full"
+          className="h-7.5 sm:w-12 lg:hidden rounded-full"
           onClick={() => setIsOpen(!isOpen)}
           aria-label={isOpen ? 'Close menu' : 'Open menu'}
           aria-expanded={isOpen}

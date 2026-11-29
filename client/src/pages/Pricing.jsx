@@ -84,7 +84,7 @@ function Pricing() {
   }, []);
 
   return (
-    <main className="min-h-screen flex flex-col">
+    <main className="min-h-screen flex flex-col bg-accent">
       <PageNav />
       <Section>
         <h1 className="text-3xl font-semibold tracking-tight">Pricing</h1>

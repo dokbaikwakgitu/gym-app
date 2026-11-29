@@ -1,8 +1,9 @@
 {
-  "files": [],
-  "references": [],
+  "include": ["src"],
   "compilerOptions": {
-    // "baseUrl": ".",
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
     "paths": {
       "@/*": ["./src/*"]
     }
