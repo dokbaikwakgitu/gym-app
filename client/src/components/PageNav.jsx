@@ -12,12 +12,13 @@ import {
   DropdownMenuTrigger,
   DropdownMenu,
 } from './ui/dropdown-menu.jsx';
+import { useAuth } from '@/context/AuthContext.jsx';
 
 function PageNav() {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
-  const [isLoggedIn, setIsLoggedIn] = useState(false);
-  const [user, setUser] = useState(null);
+
+  const { user, setUser, isLoading } = useAuth();
 
   return (
     <nav className="flex items-center justify-between lg:justify-around bg-[#ad9405] p-2.5">
@@ -25,40 +26,41 @@ function PageNav() {
       <Nav className="items-center gap-16 hidden lg:flex" />
 
       <div className="flex items-center gap-1 cursor-pointer ">
-        {user ? (
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Avatar>
-                <AvatarImage src="/Tailung.png" alt="Login" />
-                <AvatarFallback>
-                  {user.username
-                    .split(' ')
-                    .slice(0, 2)
-                    .map((n) => n[0])
-                    .join('')
-                    .toUpperCase()}
-                </AvatarFallback>
-              </Avatar>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent className="flex flex-col">
-              <Button
-                onClick={() => setUser(false)}
-                variant="secondary"
-                className="cursor-pointer bg-accent"
-              >
-                Sign Out
-              </Button>
-            </DropdownMenuContent>
-          </DropdownMenu>
-        ) : (
-          <Button
-            variant="default"
-            className="lg:inline-flex  rounded-full"
-            onClick={() => setIsLoginOpen(true)}
-          >
-            Login
-          </Button>
-        )}
+        {!isLoading &&
+          (user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Avatar>
+                  <AvatarImage src="/Tailung.png" alt="Login" />
+                  <AvatarFallback>
+                    {user.username
+                      .split(' ')
+                      .slice(0, 2)
+                      .map((n) => n[0])
+                      .join('')
+                      .toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="flex flex-col">
+                <Button
+                  onClick={() => setUser(false)}
+                  variant="secondary"
+                  className="cursor-pointer bg-accent"
+                >
+                  Sign Out
+                </Button>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Button
+              variant="default"
+              className="lg:inline-flex  rounded-full"
+              onClick={() => setIsLoginOpen(true)}
+            >
+              Login
+            </Button>
+          ))}
         {/* this is the burger */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
