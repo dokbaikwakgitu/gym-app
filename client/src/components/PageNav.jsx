@@ -18,7 +18,7 @@ function PageNav() {
   const [isOpen, setIsOpen] = useState(false);
   const [isLoginOpen, setIsLoginOpen] = useState(false);
 
-  const { user, setUser, isLoading } = useAuth();
+  const { user, setUser, isLoading, logout } = useAuth();
 
   return (
     <nav className="flex items-center justify-between lg:justify-around bg-[#ad9405] p-2.5">
@@ -44,7 +44,7 @@ function PageNav() {
               </DropdownMenuTrigger>
               <DropdownMenuContent className="flex flex-col">
                 <Button
-                  onClick={() => setUser(false)}
+                  onClick={() => logout()}
                   variant="secondary"
                   className="cursor-pointer bg-accent"
                 >

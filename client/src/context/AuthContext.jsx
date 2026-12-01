@@ -18,12 +18,21 @@ export function AuthProvider({ children }) {
         setIsLoading(false);
       }
     }
-
     checkAuth();
   }, []);
 
+  async function logout() {
+    try {
+      await api.get('/auth/logout');
+    } catch (error) {
+      console.error('Logout failed:', error);
+    } finally {
+      setUser(null);
+    }
+  }
+
   return (
-    <AuthContext.Provider value={{ user, setUser, isLoading }}>
+    <AuthContext.Provider value={{ user, setUser, isLoading, logout }}>
       {children}
     </AuthContext.Provider>
   );
