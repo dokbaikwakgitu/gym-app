@@ -8,19 +8,65 @@ import Contact from './pages/Contact.jsx';
 import api from './api/axios.js';
 import { useState } from 'react';
 import { AuthProvider } from './context/AuthContext.jsx';
+import MyMembership from './pages/MyMembership.jsx';
+import ProtectedRoute from './components/ProtectedRoute.jsx';
+import { Navigate } from 'react-router-dom';
+import MembershipList from './components/MembershipList.jsx';
+import { MembershipProvider } from './context/MembershipContext.jsx';
 
 function App() {
   return (
     <AuthProvider>
-      <Routes>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/login" element={<LoginDialog />} />
-        <Route path="/classes" element={<Classes />} />
-        <Route path="/pricing" element={<Pricing />} />
-        <Route path="/locate-us" element={<Location />} />
-        <Route path="/contact-us" element={<Contact />} />
-        <Route path="*" element={<h1>404 — page not found</h1>} />
-      </Routes>
+      <MembershipProvider>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/login" element={<LoginDialog />} />
+          <Route path="/classes" element={<Classes />} />
+          <Route path="/pricing" element={<Pricing />} />
+          <Route path="/locate-us" element={<Location />} />
+          <Route path="/contact-us" element={<Contact />} />
+          {/* //--------------------NEW SECTION-------------------- */}
+          <Route
+            path="/my-membership"
+            element={
+              <ProtectedRoute>
+                <MyMembership />
+              </ProtectedRoute>
+            }
+          >
+            <Route index element={<Navigate replace to="now-active" />} />
+            <Route
+              path="now-active"
+              element={
+                <MembershipList
+                  status="active"
+                  emptyMessage="No active memberships."
+                />
+              }
+            />
+            <Route
+              path="expired"
+              element={
+                <MembershipList
+                  status="expired"
+                  emptyMessage="No expired memberships."
+                />
+              }
+            />
+            <Route
+              path="cancelled"
+              element={
+                <MembershipList
+                  status="cancelled"
+                  emptyMessage="No cancelled memberships."
+                />
+              }
+            />
+          </Route>
+          {/* //--------------------NEW SECTION-------------------- */}
+          <Route path="*" element={<h1>404 — page not found</h1>} />
+        </Routes>
+      </MembershipProvider>
     </AuthProvider>
   );
 }

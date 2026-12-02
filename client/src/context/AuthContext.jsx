@@ -21,6 +21,8 @@ export function AuthProvider({ children }) {
     checkAuth();
   }, []);
 
+
+
   async function logout() {
     try {
       await api.get('/auth/logout');
@@ -40,8 +42,7 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (context === undefined)
-    throw new Error('AuthContext was used outside of AuthProvider');
+  if (context === undefined) throw new Error('AuthContext was used outside of AuthProvider');
 
   return context;
 }
