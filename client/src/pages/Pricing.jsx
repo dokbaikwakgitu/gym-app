@@ -1,67 +1,18 @@
 import PageNav from '../components/PageNav';
 import Footer from '../components/Footer';
 import Section from '../components/Section';
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '../components/ui/card';
+
 import { useEffect, useState } from 'react';
 import api from '../api/axios';
 import { Spinner } from '../components/ui/spinner';
 
-// model Plan {
-//   id              Int     @id @default(autoincrement())
-//   name            String  @db.VarChar(255)
-//   price           Int
-//   desc            String  @db.VarChar(255)
-//   famAccess       Boolean @default(false) @map("fam_access")
-//   durationDays    Int     @map("duration_days")
-//   isFirstTimeOnly Boolean @default(false) @map("is_first_time_only")
-
-//   memberships Membership[]
-
-//   @@map("plan")
-// }
-
-const dummyPlan = [
-  {
-    id: 1,
-    name: 'monthy15',
-    price: 50,
-    desc: '15 week of quota per month. Suit for 3 day split.',
-    famAccess: false,
-    durationDays: 30,
-    isFirstTimeOnly: false,
-  },
-  {
-    id: 2,
-    name: 'monthy30',
-    price: 120,
-    desc: '30 week of quota per month. Suit for 6 day split.',
-    famAcces: false,
-    durationDays: 30,
-    isFirstTimeOnly: false,
-  },
-  {
-    id: 3,
-    name: 'monthyPREMIUM',
-    price: 200,
-    desc: '30 week of quota per month. Bring your +1, Suit for gymBros or Couples!!',
-    famAcces: true,
-    durationDays: 30,
-    isFirstTimeOnly: false,
-  },
-];
+import PlanCard from '@/components/PlanCard';
 
 function Pricing() {
   const [isLoading, setIsLoading] = useState(false);
   const [plan, setPlan] = useState([]);
   const [err, setErr] = useState();
+  const [active, setActive] = useState('month');
 
   useEffect(function () {
     async function fetchPlan() {
@@ -83,6 +34,16 @@ function Pricing() {
     fetchPlan();
   }, []);
 
+  const monthlyPlans = plan
+    .filter((p) => p.durationDays === 30)
+    .sort((a, b) => a.price - b.price);
+  const weeklyPlans = plan
+    .filter((p) => p.durationDays === 7)
+    .sort((a, b) => a.price - b.price);
+  const dayPlans = plan
+    .filter((p) => p.durationDays === 1)
+    .sort((a, b) => a.price - b.price);
+
   return (
     <main className="min-h-screen flex flex-col bg-accent">
       <PageNav />
@@ -91,27 +52,78 @@ function Pricing() {
         <p className="mt-2 text-muted-foreground">
           Membership plans provided...
         </p>
+
+        <div className="flex gap-8 mt-2 font-extralight border-b-3">
+          <a
+            href="#month"
+            onClick={() => setActive('month')}
+            className={
+              active === 'month'
+                ? 'pb-4 border-b-3 border-gray-500'
+                : 'pb-4 border-b-3'
+            }
+          >
+            Monthly
+          </a>
+          <a
+            href="#week"
+            onClick={() => setActive('week')}
+            className={
+              active === 'week'
+                ? 'pb-4 border-b-3 border-gray-500'
+                : 'pb-4 border-b-3'
+            }
+          >
+            {' '}
+            Weekly
+          </a>
+          <a
+            href="#day"
+            onClick={() => setActive('day')}
+            className={
+              active === 'day'
+                ? 'pb-4 border-b-3 border-gray-500'
+                : 'pb-4 border-b-3'
+            }
+          >
+            Days
+          </a>
+        </div>
+
         {isLoading ? (
           <div className="flex min-h-[60vh] items-center justify-center">
             <Spinner className="size-12" />
           </div>
         ) : (
-          <div className="mt-8 grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
-            {plan.map((plan) => (
-              <Card key={plan.id}>
-                <CardHeader>
-                  <CardTitle>{plan.name}</CardTitle>
-                  <CardDescription>{plan.desc}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <p>Price: {plan.price}</p>
-                  <p>Validity: {plan.durationDays}</p>
-                  {plan.famAccess && <p>Special Feature:You Can Bring +1</p>}
-                  {plan.isFirstTimeOnly && <p>Free for first timer</p>}
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+          <>
+            {/* //--------------------MONTHLY PLAN-------------------- */}
+            <section id="month">
+              <h1 className="text-2xl mt-3">Monthly Plans</h1>
+              <div className="grid gap-6 grid-cols-1 md:grid-cols-3">
+                {monthlyPlans.map((item) => (
+                  <PlanCard key={item.id} plan={item} />
+                ))}
+              </div>
+            </section>
+            {/* //--------------------WEEKLY PLANS-------------------- */}
+            <section id="week">
+              <h2 className="text-2xl mt-3">Weekly Plans</h2>
+              <div className="grid gap-6 grid-cols-1 md:grid-cols-3">
+                {weeklyPlans.map((item) => (
+                  <PlanCard key={item.id} plan={item} />
+                ))}
+              </div>
+            </section>
+            {/* //--------------------DAY PLANS-------------------- */}
+            <section id="day">
+              <h2 className="text-2xl mt-3">Day Plans</h2>
+              <div className="grid gap-6 grid-cols-1 md:grid-cols-3">
+                {dayPlans.map((item) => (
+                  <PlanCard key={item.id} plan={item} />
+                ))}
+              </div>
+            </section>
+          </>
         )}
         {err && <p className="text-destructive">{err}</p>}
       </Section>
