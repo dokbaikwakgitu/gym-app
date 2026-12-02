@@ -63,6 +63,14 @@ function App() {
             />
           </Route>
           {/* //--------------------NEW SECTION-------------------- */}
+          <Route
+            path="/checkout/:type/:id"
+            element={
+              <ProtectedRoute>
+                <Checkout />
+              </ProtectedRoute>
+            }
+          />
           <Route path="*" element={<h1>404 — page not found</h1>} />
         </Routes>
       </MembershipProvider>
