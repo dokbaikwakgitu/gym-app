@@ -5,8 +5,7 @@ import Section from '../components/Section';
 import { useEffect, useState } from 'react';
 import api from '../api/axios';
 import { Spinner } from '../components/ui/spinner';
-
-import PlanCard from '@/components/PlanCard';
+import PlanSection from '@/components/PlanSection';
 
 function Pricing() {
   const [isLoading, setIsLoading] = useState(false);
@@ -96,33 +95,9 @@ function Pricing() {
           </div>
         ) : (
           <>
-            {/* //--------------------MONTHLY PLAN-------------------- */}
-            <section id="month">
-              <h1 className="text-2xl mt-3">Monthly Plans</h1>
-              <div className="grid gap-6 grid-cols-1 md:grid-cols-3">
-                {monthlyPlans.map((item) => (
-                  <PlanCard key={item.id} plan={item} />
-                ))}
-              </div>
-            </section>
-            {/* //--------------------WEEKLY PLANS-------------------- */}
-            <section id="week">
-              <h2 className="text-2xl mt-3">Weekly Plans</h2>
-              <div className="grid gap-6 grid-cols-1 md:grid-cols-3">
-                {weeklyPlans.map((item) => (
-                  <PlanCard key={item.id} plan={item} />
-                ))}
-              </div>
-            </section>
-            {/* //--------------------DAY PLANS-------------------- */}
-            <section id="day">
-              <h2 className="text-2xl mt-3">Day Plans</h2>
-              <div className="grid gap-6 grid-cols-1 md:grid-cols-3">
-                {dayPlans.map((item) => (
-                  <PlanCard key={item.id} plan={item} />
-                ))}
-              </div>
-            </section>
+            <PlanSection id='month' plans={monthlyPlans} title="Monthly Plans" />
+            <PlanSection id='week' plans={weeklyPlans} title="Weekly Plans" />
+            <PlanSection id='day' plans={dayPlans} title="Days Plans" />
           </>
         )}
         {err && <p className="text-destructive">{err}</p>}
