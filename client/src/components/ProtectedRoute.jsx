@@ -10,7 +10,7 @@ function ProtectedRoute({ children }) {
   }
 
   if (!user) {
-    return <Navigate replace to="/login" />;
+    return <Navigate replace to="/" />;
   }
 
   return children;

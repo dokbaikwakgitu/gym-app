@@ -35,7 +35,13 @@ function AvatarCircle({}) {
         >
           My Membership
         </DropdownMenuItem>
-        <DropdownMenuItem className="cursor-pointer bg-accent" onClick={() => logout()}>
+        <DropdownMenuItem
+          className="cursor-pointer bg-accent"
+          onClick={() => {
+            logout();
+            navigate('/');
+          }}
+        >
           Sign Out
         </DropdownMenuItem>
       </DropdownMenuContent>

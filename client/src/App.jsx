@@ -20,7 +20,6 @@ function App() {
       <MembershipProvider>
         <Routes>
           <Route path="/" element={<HomePage />} />
-          <Route path="/login" element={<LoginDialog />} />
           <Route path="/classes" element={<Classes />} />
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/locate-us" element={<Location />} />
