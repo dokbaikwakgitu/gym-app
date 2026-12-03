@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useParams } from 'react-router-dom';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Spinner } from '@/components/ui/spinner';
 import api from '@/api/axios';
 import {
@@ -17,6 +17,9 @@ function Checkout() {
   const [isLoading, setIsLoading] = useState(true);
   const [err, setErr] = useState('');
   const [page, setPage] = useState(null);
+  const [isSubmit, setIsSubmit] = useState(false);
+
+  const navigate = useNavigate();
 
   useEffect(() => {
     async function fetchPlan() {
@@ -36,16 +39,29 @@ function Checkout() {
     if (type === 'plan') fetchPlan();
   }, [type, id]);
 
+  async function buyPlan() {
+    try {
+      setIsSubmit(true);
+      setErr('');
+
+      const res = await api.post('/memberships', { planId: Number(id) });
+      navigate('/');
+    } catch (error) {
+      setErr(error.response.data.message || 'Could not fetch the data!');
+    } finally {
+      setIsSubmit(false);
+    }
+  }
+
   if (isLoading)
     return (
       <p className="p-6">
         <Spinner />
       </p>
     );
-  if (err) return <p className="p-6 text-red-500">{err}</p>;
 
   return (
-    <div className="flex min-h-screen justify-center items-center">
+    <div className="flex flex-col min-h-screen justify-center items-center">
       <Card className="w-full max-w-md">
         <CardHeader>
           <h1 className="text-lg font-semibold">{page?.name}</h1>
@@ -72,9 +88,16 @@ function Checkout() {
         )}
 
         <CardFooter>
-          <Button className="w-full">Confirm & Pay</Button>
+          <Button
+            className="w-full"
+            onClick={() => buyPlan()}
+            disabled={isSubmit}
+          >
+            {isSubmit ? <Spinner className="" /> : 'Confirm & Pay'}
+          </Button>
         </CardFooter>
       </Card>
+      <p className="p-1 text-xs text-red-500 ">{err ? err : null}</p>
     </div>
   );
 }
