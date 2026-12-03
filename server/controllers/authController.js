@@ -86,6 +86,20 @@ export const login = catchAsync(async (req, res, next) => {
   createSendToken(user, 200, res);
 });
 
+//--------------------NEW SECTION--------------------
+export const logout = async (req, res, next) => {
+  const cookieOptions = {
+    expires: new Date(Date.now() + 1000 * 10),
+    httpOnly: true,
+  };
+
+  res.cookie('jwt', 'fake_token', cookieOptions);
+
+  res.status(200).json({
+    status: 'success',
+  });
+};
+
 //--------------------VERIFYING TOKEN--------------------
 export const protect = catchAsync(async (req, res, next) => {
   //1) getting the token and check it
@@ -121,8 +135,8 @@ export const protect = catchAsync(async (req, res, next) => {
   }
 
   // 4) account disabled or deactivated(banned/ disabled by admin/or deleted)
-  if(!currentUser.active){
-    return next(new AppError('This account has been deactivated',403))
+  if (!currentUser.active) {
+    return next(new AppError('This account has been deactivated', 403));
   }
 
   //5) password changed after this token was issueed

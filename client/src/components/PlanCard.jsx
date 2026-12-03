@@ -8,9 +8,13 @@ import {
   CardTitle,
 } from '../components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from './ui/button';
 import { BadgeCheck } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 function PlanCard({ plan }) {
+  const navigate = useNavigate();
+
   return (
     <div>
       <Card key={plan.id} className="flex flex-col h-full">
@@ -34,10 +38,16 @@ function PlanCard({ plan }) {
             </CardAction>
           )}
         </CardHeader>
-        <CardContent>
+        <CardContent className="my-auto">
           <p>Price: {plan.price}</p>
           <p>Validity: {plan.durationDays}</p>
+          <p>Quota:{plan.quota}</p>
         </CardContent>
+        <CardFooter>
+          <Button onClick={() => navigate('/checkout/plan/' + plan.id)}>
+            View More
+          </Button>
+        </CardFooter>
       </Card>
     </div>
   );

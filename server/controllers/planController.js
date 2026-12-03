@@ -6,6 +6,7 @@ import { z } from 'zod';
 const createPlanSchema = z.object({
   name: z.string().min(1),
   durationDays: z.coerce.number().int().min(1),
+  quota: z.coerce.number().int().min(1),
   price: z.coerce.number().int().min(1),
   desc: z.string().min(1),
   famAccess: z.boolean(),
@@ -45,7 +46,7 @@ export const getPlan = catchAsync(async (req, res, next) => {
     return next(new AppError('Invalid Id', 400));
   }
 
-  const plan = await prisma.plan.findUnique({ where: {id} });
+  const plan = await prisma.plan.findUnique({ where: { id } });
 
   if (!plan) return next(new AppError('No plan found with that id.', 404));
 

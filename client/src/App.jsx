@@ -13,6 +13,7 @@ import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { Navigate } from 'react-router-dom';
 import MembershipList from './components/MembershipList.jsx';
 import { MembershipProvider } from './context/MembershipContext.jsx';
+import Checkout from './pages/Checkout.jsx';
 
 function App() {
   return (

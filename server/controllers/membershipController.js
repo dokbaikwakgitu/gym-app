@@ -7,7 +7,7 @@ const buyPlanSchema = z.object({
   planId: z.coerce.number().int().positive(),
 });
 
-export const buyPlan = catchAsync(async (req, res, next) => {
+export const createMemberhsip = catchAsync(async (req, res, next) => {
   //parse it
   const result = buyPlanSchema.safeParse(req.body);
 
@@ -73,17 +73,15 @@ export const buyPlan = catchAsync(async (req, res, next) => {
 export const getMyMembership = catchAsync(async (req, res, next) => {
   const currentUserId = Number(req.user.id);
 
-  const membershipUser = await prisma.membership.findFirst({
-    where: { userId: currentUserId, status: 'active' },
+  const membershipUser = await prisma.membership.findMany({
+    where: { userId: currentUserId },
     include: { plan: true },
   });
-
-  if (!membershipUser) {
-    return next(new AppError('No user found with that id!', 404));
-  }
 
   res.status(200).json({
     status: 'success',
     data: { membership: membershipUser },
   });
 });
+
+

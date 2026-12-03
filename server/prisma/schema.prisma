@@ -64,6 +64,7 @@ model Plan {
   desc            String  @db.VarChar(255)
   famAccess       Boolean @default(false) @map("fam_access")
   durationDays    Int     @map("duration_days")
+  quota           Int?     @default(0)  
   isFirstTimeOnly Boolean @default(false) @map("is_first_time_only")
 
   memberships Membership[]
