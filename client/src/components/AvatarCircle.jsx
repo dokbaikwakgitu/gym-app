@@ -31,10 +31,18 @@ function AvatarCircle({}) {
       <DropdownMenuContent className="flex flex-col">
         <DropdownMenuItem
           className="cursor-pointer bg-accent"
+          onClick={() => navigate('/my-profile')}
+        >
+          My Profile
+        </DropdownMenuItem>
+        {/* //--------------------NEW SECTION-------------------- */}
+        <DropdownMenuItem
+          className="cursor-pointer bg-accent"
           onClick={() => navigate('/my-membership')}
         >
           My Membership
         </DropdownMenuItem>
+        {/* //--------------------NEW SECTION-------------------- */}
         <DropdownMenuItem
           className="cursor-pointer bg-accent"
           onClick={() => {

@@ -14,6 +14,7 @@ import { Navigate } from 'react-router-dom';
 import MembershipList from './components/MembershipList.jsx';
 import { MembershipProvider } from './context/MembershipContext.jsx';
 import Checkout from './pages/Checkout.jsx';
+import MyProfile from './pages/MyProfile.jsx';
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
           <Route path="/pricing" element={<Pricing />} />
           <Route path="/locate-us" element={<Location />} />
           <Route path="/contact-us" element={<Contact />} />
+          <Route path="/my-profile" element={<MyProfile />} />
           {/* //--------------------NEW SECTION-------------------- */}
           <Route
             path="/my-membership"
