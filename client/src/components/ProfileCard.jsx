@@ -8,7 +8,7 @@ import {
 } from '@/components/ui/card';
 import InfoItem from './InfoItem';
 
-function ProfileCard({ user }) {
+function ProfileCard({ me }) {
   return (
     <Card className="w-full">
       <CardHeader className="flex justify-between">
@@ -21,15 +21,18 @@ function ProfileCard({ user }) {
         >
           Edit
         </Button>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <CardContent className="space-y-4">
-            <InfoItem label="Email Address" info={user.email} />
-            <InfoItem label="Mobile Number" info={user.phone} />
-            <InfoItem label="Emergency Contact" info={user.emergency} />
-            <InfoItem label="User ID" info={user.id} />
-          </CardContent>
-        </div>
       </CardHeader>
+      <CardContent className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <InfoItem label="Email Address" info={me.email} />
+          <InfoItem label="Mobile Number" info={me.phone} />
+          <InfoItem
+            label="Emergency Contact"
+            info={me.emergency ? me.emergency : '-'}
+          />
+          <InfoItem label="User ID" info={me.id} />
+        </div>
+      </CardContent>
     </Card>
   );
 }

@@ -1,3 +1,5 @@
+import { CardDescription } from '@/components/ui/card';
+
 function InfoItem({ label, info }) {
   return (
     <div>

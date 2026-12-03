@@ -45,6 +45,7 @@ model User {
   username  String   @unique @db.VarChar(25)
   email     String   @unique @db.VarChar(255)
   phone     String   @unique @db.VarChar(20)
+  emergencyContact String? @map("emergency_contact") @db.VarChar(20)
   password  String   @db.VarChar(255)
   role      String   @db.VarChar(20)
   active    Boolean  @default(true)
