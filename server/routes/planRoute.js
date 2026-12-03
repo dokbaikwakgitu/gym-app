@@ -9,4 +9,6 @@ router
   .post(protect, restrictTo('admin'), planController.createPlan)
   .get(planController.getAllPlan);
 
+router.route('/:id').get(planController.getPlan);
+
 export default router;

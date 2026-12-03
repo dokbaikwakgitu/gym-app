@@ -37,3 +37,20 @@ export const getAllPlan = catchAsync(async (req, res, next) => {
     data,
   });
 });
+
+export const getPlan = catchAsync(async (req, res, next) => {
+  const id = Number(req.params.id);
+
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return next(new AppError('Invalid Id', 400));
+  }
+
+  const plan = await prisma.plan.findUnique({ where: {id} });
+
+  if (!plan) return next(new AppError('No plan found with that id.', 404));
+
+  res.status(200).json({
+    status: 'success',
+    data: { plan },
+  });
+});
