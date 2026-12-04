@@ -6,6 +6,7 @@ import { z } from 'zod';
 const createClassSchema = z.object({
   name: z.string().min(1),
   instructorName: z.string().min(1),
+  desc: z.string().optional(),
   startAt: z.coerce.date(), //coerce always follow with something
   durationMinutes: z.coerce.number().int().positive(),
   capacity: z.coerce.number().int().positive(),
@@ -20,6 +21,7 @@ export const getAllClasses = catchAsync(async (req, res, next) => {
   //will do pagination later.. maybe
   const classes = await prisma.class.findMany({
     where: { startAt: { gt: new Date() } },
+    include: { _count: { select: { bookings: true } } },
   });
   console.log('this is a new date', new Date());
 
@@ -113,4 +115,3 @@ export const deleteClass = catchAsync(async (req, res, next) => {
   //2.success deleting
   res.status(204).send();
 });
-
