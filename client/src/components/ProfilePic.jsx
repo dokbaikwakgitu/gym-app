@@ -7,7 +7,10 @@ function ProfilePic({ me }) {
       <Avatar className="my-5 size-30">
         <AvatarImage></AvatarImage>
         <AvatarFallback className="text-5xl">
-          {me.username.split(/\s+/).map((word) => word[0]).join('')}
+          {me?.username
+            ?.split(/\s+/)
+            .map((word) => word[0])
+            .join('')}
         </AvatarFallback>
       </Avatar>
       <div className="flex flex-col items-center mb-6">

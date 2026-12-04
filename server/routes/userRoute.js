@@ -6,7 +6,10 @@ import { protect, restrictTo } from '../controllers/authController.js';
 const router = express.Router();
 
 //--------------------PROTECTED ROUTE--------------------
-router.get('/me', protect, userController.getMe);
+router
+  .route('/me')
+  .get(protect, userController.getMe)
+  .patch(protect, userController.editMe);
 
 router.route('/:id').get(protect, restrictTo('admin'), userController.getUser);
 

@@ -1,6 +1,7 @@
 import catchAsync from '../utils/catchAsync.js';
 import prisma from '../prisma/client.js';
 import AppError from '../utils/appError.js';
+import z from 'zod';
 
 // (never expose password)
 const userSelect = {
@@ -12,6 +13,15 @@ const userSelect = {
   active: true,
   createdAt: true,
 };
+
+const editMeScheme = z
+  .object({
+    username: z.string().min(2).optional(),
+    email: z.email().optional(),
+    phone: z.string().min(9).optional(),
+    emergencyContact: z.string().min(9).optional(),
+  })
+  .strict();
 
 //--------------------NEW SECTION--------------------
 export const getMe = catchAsync(async (req, res, next) => {
@@ -41,4 +51,22 @@ export const getUser = catchAsync(async (req, res, next) => {
 
   //3)success - sedn the respond
   res.status(200).json({ status: 'success', data: { user } });
+});
+
+export const editMe = catchAsync(async (req, res, next) => {
+  const editInfo = editMeScheme.safeParse(req.body);
+
+  if (!editInfo.success) {
+    return next(new AppError(editInfo.error.issues[0].message, 400));
+  }
+
+  const editedUser = await prisma.user.update({
+    where: { id: req.user.id },
+    data: editInfo.data,
+  });
+
+  res.status(200).json({
+    status: 'success',
+    data: { user: editedUser },
+  });
 });
