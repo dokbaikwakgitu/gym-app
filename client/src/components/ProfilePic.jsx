@@ -14,7 +14,7 @@ function ProfilePic({ me }) {
         </AvatarFallback>
       </Avatar>
       <div className="flex flex-col items-center mb-6">
-        <p className="text-2xl">{me.username}</p>
+        <p className="text-2xl">{me?.username}</p>
         <p>MEMBERSINCE {new Date(me?.createdAt).toLocaleDateString()}</p>
       </div>
     </>

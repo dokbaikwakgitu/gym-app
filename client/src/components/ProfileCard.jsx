@@ -42,13 +42,13 @@ function ProfileCard({ me }) {
         </CardHeader>
         <CardContent className="space-y-4">
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <InfoItem label="Email Address" info={me.email} />
-            <InfoItem label="Mobile Number" info={me.phone} />
+            <InfoItem label="Email Address" info={me?.email} />
+            <InfoItem label="Mobile Number" info={me?.phone} />
             <InfoItem
               label="Emergency Contact"
-              info={me.emergency ? me.emergency : '-'}
+              info={me?.emergencyContact ? me.emergencyContact : '-'}
             />
-            <InfoItem label="User ID" info={me.id} />
+            <InfoItem label="User ID" info={me?.id} />
           </div>
         </CardContent>
       </Card>

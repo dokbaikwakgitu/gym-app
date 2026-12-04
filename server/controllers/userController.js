@@ -53,6 +53,8 @@ export const getUser = catchAsync(async (req, res, next) => {
   res.status(200).json({ status: 'success', data: { user } });
 });
 
+//--------------------NEW SECTION--------------------
+
 export const editMe = catchAsync(async (req, res, next) => {
   const editInfo = editMeScheme.safeParse(req.body);
 
