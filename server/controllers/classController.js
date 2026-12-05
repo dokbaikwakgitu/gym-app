@@ -6,6 +6,7 @@ import { z } from 'zod';
 const createClassSchema = z.object({
   name: z.string().min(1),
   instructorName: z.string().min(1),
+  price: z.coerce.number().int().positive(),
   desc: z.string().optional(),
   startAt: z.coerce.date(), //coerce always follow with something
   durationMinutes: z.coerce.number().int().positive(),
@@ -55,6 +56,7 @@ export const getClass = catchAsync(async (req, res, next) => {
 
   const foundClass = await prisma.class.findUnique({
     where: { id },
+    include: { location: true },
   });
 
   //1) check if result exist

@@ -8,12 +8,22 @@ import {
   CardFooter,
 } from '../components/ui/card';
 import { Button } from '@/components/ui/button';
+import { Badge } from './ui/badge';
+import { Navigate, useNavigate } from 'react-router-dom';
 
 function ClassCard({ card }) {
+  const navigate = useNavigate();
   return (
     <Card className="flex flex-col  h-full">
       <CardHeader>
         <CardTitle className="text-3xl font-bold">{card.name}</CardTitle>
+        <CardAction>
+          {card.isLadiesOnly ? (
+            <Badge variant="secondary" className="">
+              ladies-only
+            </Badge>
+          ) : null}
+        </CardAction>
       </CardHeader>
       {/* //--------------------NEW SECTION-------------------- */}
       <CardContent className="mt-auto">
@@ -38,7 +48,11 @@ function ClassCard({ card }) {
         <p>Date: {new Date(card.startAt).toLocaleDateString()}</p>
         <p>Time: {new Date(card.startAt).toLocaleTimeString()}</p>
       </CardContent>
-      <CardFooter className="border-0 ">
+      {/* //--------------------NEW SECTION-------------------- */}
+      <CardFooter
+        className="border-0"
+        onClick={() => navigate('/checkout/class/' + card.id)}
+      >
         <Button className="flex flex-1">View More</Button>
       </CardFooter>
     </Card>

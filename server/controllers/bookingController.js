@@ -53,7 +53,7 @@ export const bookingClass = catchAsync(async (req, res, next) => {
   });
 
   if (userBooking) {
-    return next(new AppError('Bro you already book this class!', 400));
+    return next(new AppError('You already book this class.', 400));
   }
 
   //find all booking that book this class and fetch it length
