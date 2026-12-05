@@ -22,7 +22,8 @@ function PageNav() {
       <Logo className="h-7.5 sm:h-12.5" />
       <Nav className="items-center gap-16 hidden lg:flex" />
 
-      <div className="flex items-center gap-1 cursor-pointer ">
+      <div className="flex items-center gap-3 cursor-pointer ">
+        {/* //--------------------NEW SECTION-------------------- */}
         {!isLoading &&
           (user ? (
             <AvatarCircle />
@@ -35,11 +36,16 @@ function PageNav() {
               Login
             </Button>
           ))}
+        {/* //--------------------NEW SECTION-------------------- */}
         <DropdownBurger isOpen={isOpen} setIsOpen={setIsOpen} />
       </div>
 
       {/* this is dialog. open, trigger the LoginDialog.jsx to open */}
-      <LoginDialog open={isLoginOpen} onOpenChange={setIsLoginOpen} setUser={setUser} />
+      <LoginDialog
+        open={isLoginOpen}
+        onOpenChange={setIsLoginOpen}
+        setUser={setUser}
+      />
     </nav>
   );
 }
