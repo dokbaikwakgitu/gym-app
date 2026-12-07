@@ -14,7 +14,7 @@ function Classes() {
   const [error, setError] = useState('');
   const [searchParams, setSearchParams] = useSearchParams();
   const [totalPages, setTotalPages] = useState(1);
-  
+
   //deafult query params
   const page = Number(searchParams.get('page')) || 1;
   const isLadiesOnly = searchParams.get('isLadiesOnly') === 'true';
@@ -45,6 +45,17 @@ function Classes() {
     [page, isLadiesOnly, sort],
   );
 
+  function updateFilter(key, value) {
+    const nextParams = new URLSearchParams(searchParams);
+    if (value) {
+      nextParams.set(key, value);
+    } else {
+      nextParams.delete(key);
+    }
+    nextParams.set('page', '1');
+    setSearchParams(nextParams);
+  }
+
   return (
     <main className="min-h-screen flex flex-col bg-accent">
       <PageNav />
@@ -53,6 +64,33 @@ function Classes() {
         <p className="mt-2 text-muted-foreground ">
           Collection of Classes Provided By our Gym.
         </p>
+        {/* //--------------------NEW SECTION-------------------- */}
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={() =>
+              updateFilter('isLadiesOnly', isLadiesOnly ? '' : 'true')
+            }
+            className={`rounded-md border px-4 py-2 text-sm font-medium ${
+              isLadiesOnly
+                ? 'bg-primary text-primary-foreground'
+                : 'bg-background'
+            }`}
+          >
+            Ladies Only
+          </button>
+
+          <select
+            value={sort}
+            onChange={(e) => updateFilter('sort', e.target.value)}
+            className="rounded-md border bg-background px-3 py-2 text-sm"
+          >
+            <option value="-createdAt">Newest First</option>
+            <option value="startAt">Upcoming Soonest</option>
+          </select>
+        </div>
+        {/* //--------------------NEW SECTION-------------------- */}
+
         {isLoading ? (
           <div className="flex min-h-[60vh] items-center justify-center">
             <Spinner className="size-12" />

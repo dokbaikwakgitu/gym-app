@@ -55,7 +55,6 @@ export const getAllClasses = catchAsync(async (req, res, next) => {
     prisma.class.count({ where }),
   ]);
 
-  // Same payload contract as before (`res.data.data.classes`) + pagination meta
   res.status(200).json({
     status: 'success',
     data: { classes },
