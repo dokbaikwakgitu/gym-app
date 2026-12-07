@@ -83,7 +83,7 @@ model Class {
   capacity        Int
   createdAt       DateTime @default(now()) @map("created_at")
   price           Int      @default(0) @map("price")
-  locationId      Int?      @map("location_id")
+  locationId      Int      @map("location_id")
   isLadiesOnly    Boolean  @default(false) @map("is_ladies_only")
   
   location Location? @relation(fields: [locationId], references: [id])

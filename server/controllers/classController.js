@@ -8,6 +8,7 @@ const createClassSchema = z.object({
   instructorName: z.string().min(1),
   price: z.coerce.number().int().positive(),
   desc: z.string().optional(),
+  locationId: z.coerce.number().int().positive(),
   startAt: z.coerce.date(), //coerce always follow with something
   durationMinutes: z.coerce.number().int().positive(),
   capacity: z.coerce.number().int().positive(),
