@@ -6,6 +6,7 @@ const AuthContext = createContext();
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [isLoginOpen, setIsLoginOpen] = useState(false); //for pageNav redirect to login dialog
 
   useEffect(() => {
     async function checkAuth() {
@@ -21,8 +22,6 @@ export function AuthProvider({ children }) {
     checkAuth();
   }, []);
 
-
-
   async function logout() {
     try {
       await api.get('/auth/logout');
@@ -34,7 +33,9 @@ export function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, setUser, isLoading, logout }}>
+    <AuthContext.Provider
+      value={{ user, setUser, isLoading, logout, setIsLoginOpen, isLoginOpen }}
+    >
       {children}
     </AuthContext.Provider>
   );
@@ -42,7 +43,8 @@ export function AuthProvider({ children }) {
 
 export function useAuth() {
   const context = useContext(AuthContext);
-  if (context === undefined) throw new Error('AuthContext was used outside of AuthProvider');
+  if (context === undefined)
+    throw new Error('AuthContext was used outside of AuthProvider');
 
   return context;
 }

@@ -13,9 +13,9 @@ import AvatarCircle from './AvatarCircle.jsx';
 
 function PageNav() {
   const [isOpen, setIsOpen] = useState(false);
-  const [isLoginOpen, setIsLoginOpen] = useState(false);
+  // const [isLoginOpen, setIsLoginOpen] = useState(false);
 
-  const { user, setUser, isLoading, logout } = useAuth();
+  const { user, setUser, isLoading, isLoginOpen, setIsLoginOpen } = useAuth();
 
   return (
     <nav className="flex items-center justify-between lg:justify-around bg-[#ad9405] p-2.5">

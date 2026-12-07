@@ -12,6 +12,7 @@ import { Button } from './ui/button';
 import { BadgeCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
+
 function PlanCard({ plan }) {
   const navigate = useNavigate();
 
