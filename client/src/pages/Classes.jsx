@@ -1,7 +1,7 @@
 import PageNav from '../components/PageNav';
 import Footer from '../components/Footer';
 import Section from '../components/Section';
-
+import { Button } from '@/components/ui/button';
 import { Children, useEffect, useState } from 'react';
 import api from '../api/axios';
 import { Spinner } from '../components/ui/spinner';
@@ -56,6 +56,12 @@ function Classes() {
     setSearchParams(nextParams);
   }
 
+  function goToPage(newPage) {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('page', String(newPage));
+    setSearchParams(nextParams);
+  }
+
   return (
     <main className="min-h-screen flex flex-col bg-accent">
       <PageNav />
@@ -71,10 +77,10 @@ function Classes() {
             onClick={() =>
               updateFilter('isLadiesOnly', isLadiesOnly ? '' : 'true')
             }
-            className={`rounded-md border px-4 py-2 text-sm font-medium ${
+            className={`rounded-xl border px-4 py-2 text-sm font-medium shadow-sm cursor-pointer ${
               isLadiesOnly
                 ? 'bg-primary text-primary-foreground'
-                : 'bg-background'
+                : 'bg-background '
             }`}
           >
             Ladies Only
@@ -83,9 +89,9 @@ function Classes() {
           <select
             value={sort}
             onChange={(e) => updateFilter('sort', e.target.value)}
-            className="rounded-md border bg-background px-3 py-2 text-sm"
+            className="rounded-xl border bg-background px-3 py-2 text-sm shadow-sm"
           >
-            <option value="-createdAt">Newest First</option>
+            <option value="-createdAt">Newest</option>
             <option value="startAt">Upcoming Soonest</option>
           </select>
         </div>
@@ -103,6 +109,29 @@ function Classes() {
           </div>
         )}
         {error && <p className="text-destructive">{error}</p>}
+        <div className="mt-6 flex items-center justify-between">
+          <Button
+            variant="outline"
+            disabled={page <= 1}
+            onClick={() => goToPage(page - 1)}
+            className="shadow-sm"
+          >
+            Previous
+          </Button>
+
+          <span className="text-sm text-muted-foreground">
+            Page {page} of {totalPages}
+          </span>
+
+          <Button
+            variant="outline"
+            disabled={page >= totalPages}
+            onClick={() => goToPage(page + 1)}
+            className="shadow-sm"
+          >
+            Next
+          </Button>
+        </div>
       </Section>
 
       <Footer />

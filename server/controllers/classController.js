@@ -20,7 +20,7 @@ const updateClassSchema = createClassSchema.partial();
 //--------------------NEW SECTION--------------------
 export const getAllClasses = catchAsync(async (req, res, next) => {
   const page = Math.max(1, Number(req.query.page) || 1);
-  const limit = Math.max(1, Number(req.query.limit) || 10);
+  const limit = Math.max(1, Number(req.query.limit) || 3);
   const skip = (page - 1) * limit;
 
   const where = { startAt: { gt: new Date() } };
