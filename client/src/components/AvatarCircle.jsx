@@ -45,6 +45,13 @@ function AvatarCircle({}) {
         {/* //--------------------NEW SECTION-------------------- */}
         <DropdownMenuItem
           className="cursor-pointer bg-accent"
+          onClick={() => navigate('/my-bookings')}
+        >
+          My Booking
+        </DropdownMenuItem>
+        {/* //--------------------NEW SECTION-------------------- */}
+        <DropdownMenuItem
+          className="cursor-pointer bg-accent"
           onClick={() => {
             logout();
             navigate('/');

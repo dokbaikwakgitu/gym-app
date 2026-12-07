@@ -82,7 +82,7 @@ export const getMyBooking = catchAsync(async (req, res, next) => {
 
   const classBooked = await prisma.booking.findMany({
     //#findMany never return falsy
-    where: { userId: currentUserId, status: 'booked' },
+    where: { userId: currentUserId },
     include: { gymClass: true },
     orderBy: { gymClass: { startAt: 'asc' } },
   });

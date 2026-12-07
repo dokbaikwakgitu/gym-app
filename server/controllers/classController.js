@@ -8,6 +8,7 @@ const createClassSchema = z.object({
   instructorName: z.string().min(1),
   price: z.coerce.number().int().positive(),
   desc: z.string().optional(),
+  locationId: z.coerce.number().int().positive(),
   startAt: z.coerce.date(), //coerce always follow with something
   durationMinutes: z.coerce.number().int().positive(),
   capacity: z.coerce.number().int().positive(),
@@ -19,16 +20,48 @@ const updateClassSchema = createClassSchema.partial();
 // unknown keys (id, createdAt...) are stripped by zod and can never be updated.
 //--------------------NEW SECTION--------------------
 export const getAllClasses = catchAsync(async (req, res, next) => {
-  //will do pagination later.. maybe
-  const classes = await prisma.class.findMany({
-    where: { startAt: { gt: new Date() } },
-    include: { _count: { select: { bookings: true } } },
-  });
-  console.log('this is a new date', new Date());
+  const page = Math.max(1, Number(req.query.page) || 1);
+  const limit = Math.max(1, Number(req.query.limit) || 3);
+  const skip = (page - 1) * limit;
+
+  const where = { startAt: { gt: new Date() } };
+  if (req.query.isLadiesOnly === 'true') {
+    //url query always arrive as string...
+    where.isLadiesOnly = true;
+  }
+
+  // 2. Safe Sorting (e.g., ?sort=-createdAt or ?sort=startAt)
+  //  (-) sign mean highest to lowest hence the desc
+  const rawSort = req.query.sort || '-createdAt';
+  //if variable startWith (parametersend) desc = true,
+  const desc = rawSort.startsWith('-');
+  //cleanup query for prisma (neutralize the sign)
+  const field = desc ? rawSort.slice(1) : rawSort;
+  //whitelisting
+  const allowed = ['createdAt', 'startAt'];
+  const orderBy = allowed.includes(field)
+    ? { [field]: desc ? 'desc' : 'asc' } // building prisma instruction
+    : { createdAt: 'desc' };
+
+  // 3. Paginated query. `_count.bookings` is kept because ClassCard reads it.
+  //one round trip to the store analogy
+  const [classes, total] = await Promise.all([
+    prisma.class.findMany({
+      where,
+      orderBy,
+      skip,
+      take: limit,
+      include: { _count: { select: { bookings: true } } },
+    }),
+    prisma.class.count({ where }),
+  ]);
 
   res.status(200).json({
     status: 'success',
     data: { classes },
+    total,
+    totalPages: Math.ceil(total / limit),
+    currentPage: page,
   });
 });
 
