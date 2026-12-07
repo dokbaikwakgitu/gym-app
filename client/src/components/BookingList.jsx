@@ -10,7 +10,7 @@ const STATUS_STYLES = {
   upcoming: 'bg-slate-500/10 text-slate-500',
 };
 
-function BookingList({ status }) {
+function BookingList({ status, emptyMessage }) {
   const { myBooking, isLoading, err } = useBooking();
   const bookingFilter =
     myBooking?.filter((item) => item.status === status) || [];
