@@ -6,30 +6,44 @@ import { Children, useEffect, useState } from 'react';
 import api from '../api/axios';
 import { Spinner } from '../components/ui/spinner';
 import ClassCard from '../components/ClassCard';
+import { useSearchParams } from 'react-router-dom';
 
 function Classes() {
   const [classes, setClasses] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const [totalPages, setTotalPages] = useState(1);
+  
+  //deafult query params
+  const page = Number(searchParams.get('page')) || 1;
+  const isLadiesOnly = searchParams.get('isLadiesOnly') === 'true';
+  const sort = searchParams.get('sort') || '-createdAt';
 
-  useEffect(function () {
-    async function fetchClasses() {
-      try {
-        setIsLoading(true);
-        setError('');
-        const res = await api.get('/classes');
-        setClasses(res.data.data.classes);
-      } catch (err) {
-        setError(
-          err.response?.data?.message || 'There was an error loading data...',
-        );
-      } finally {
-        setIsLoading(false);
+  useEffect(
+    function () {
+      async function fetchClasses() {
+        try {
+          setIsLoading(true);
+          setError('');
+          const res = await api.get('/classes', {
+            params: { page, isLadiesOnly, sort },
+          });
+          setClasses(res.data.data.classes);
+          setTotalPages(res.data.totalPages);
+        } catch (err) {
+          setError(
+            err.response?.data?.message || 'There was an error loading data...',
+          );
+        } finally {
+          setIsLoading(false);
+        }
       }
-    }
 
-    fetchClasses();
-  }, []);
+      fetchClasses();
+    },
+    [page, isLadiesOnly, sort],
+  );
 
   return (
     <main className="min-h-screen flex flex-col bg-accent">
