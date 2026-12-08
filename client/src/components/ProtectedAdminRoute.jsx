@@ -1,6 +1,7 @@
 import { useAuth } from '@/context/AuthContext';
 import { Spinner } from './ui/spinner';
 import { useEffect } from 'react';
+import { Navigate } from 'react-router-dom';
 
 function ProtectedAdminRoute({ children }) {
   const { user, isLoading, setIsLoginOpen } = useAuth(); // replace with your auth hook/context
