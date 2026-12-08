@@ -18,6 +18,9 @@ import MyProfile from './pages/MyProfile.jsx';
 import MyBooking from './pages/MyBooking.jsx';
 import BookingList from './components/BookingList.jsx';
 import BookingProvider from './context/BookingContext.jsx';
+import AppLayout from './pages/admin/AdminLayout.jsx';
+import AdminClasses from './pages/admin/AdminClasses.jsx';
+import AdminLayout from './pages/admin/AdminLayout.jsx';
 
 function App() {
   return (
@@ -32,7 +35,7 @@ function App() {
             <Route path="/locate-us" element={<Location />} />
             <Route path="/contact-us" element={<Contact />} />
             <Route path="/my-profile" element={<MyProfile />} />
-            {/* //--------------------MyBooking-------------------- */}
+            {/* //--------------------mymembership-------------------- */}
             <Route
               path="/my-membership"
               element={
@@ -119,6 +122,13 @@ function App() {
             />
             <Route path="*" element={<h1>404 — page not found</h1>} />
           </Routes>
+          {/* //--------------------adminRoute-------------------- */}
+          <Route path="/admin" element={<AdminLayout />}>
+            <Route index element={<Navigate replace to="dashboard" />} />
+            <Route path="dashboard" element={<AdminDashboard />} />
+            <Route path="classes" element={<AdminClasses />} />
+            <Route path="memberships" element={<AdminMembers />} />
+          </Route>
           {/* //--------------------CLOSER-------------------- */}
         </BookingProvider>
       </MembershipProvider>
