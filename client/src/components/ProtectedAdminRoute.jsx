@@ -1,9 +1,13 @@
 import { useAuth } from '@/context/AuthContext';
 import { Spinner } from './ui/spinner';
-import { Children } from 'react';
+import { useEffect } from 'react';
 
 function ProtectedAdminRoute({ children }) {
-  const { user, isLoading } = useAuth(); // replace with your auth hook/context
+  const { user, isLoading, setIsLoginOpen } = useAuth(); // replace with your auth hook/context
+
+  useEffect(() => {
+    if (!isLoading && !user) setIsLoginOpen(true);
+  }, [isLoading, user, setIsLoginOpen]);
 
   if (isLoading) return <Spinner />;
 

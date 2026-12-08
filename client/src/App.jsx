@@ -18,9 +18,12 @@ import MyProfile from './pages/MyProfile.jsx';
 import MyBooking from './pages/MyBooking.jsx';
 import BookingList from './components/BookingList.jsx';
 import BookingProvider from './context/BookingContext.jsx';
+import AdminDashboard from './pages/admin/AdminDashboard.jsx';
+import AdminMembers from './pages/admin/AdminMembers.jsx';
 import AppLayout from './pages/admin/AdminLayout.jsx';
 import AdminClasses from './pages/admin/AdminClasses.jsx';
 import AdminLayout from './pages/admin/AdminLayout.jsx';
+import ProtectedAdminRoute from './components/ProtectedAdminRoute.jsx';
 
 function App() {
   return (
@@ -121,15 +124,22 @@ function App() {
               }
             />
             <Route path="*" element={<h1>404 — page not found</h1>} />
+            {/* //--------------------adminRoute-------------------- */}
+            <Route
+              path="/admin"
+              element={
+                <ProtectedAdminRoute>
+                  <AdminLayout />
+                </ProtectedAdminRoute>
+              }
+            >
+              <Route index element={<Navigate replace to="dashboard" />} />
+              <Route path="dashboard" element={<AdminDashboard />} />
+              <Route path="classes" element={<AdminClasses />} />
+              <Route path="memberships" element={<AdminMembers />} />
+            </Route>
+            {/* //--------------------CLOSER-------------------- */}
           </Routes>
-          {/* //--------------------adminRoute-------------------- */}
-          <Route path="/admin" element={<AdminLayout />}>
-            <Route index element={<Navigate replace to="dashboard" />} />
-            <Route path="dashboard" element={<AdminDashboard />} />
-            <Route path="classes" element={<AdminClasses />} />
-            <Route path="memberships" element={<AdminMembers />} />
-          </Route>
-          {/* //--------------------CLOSER-------------------- */}
         </BookingProvider>
       </MembershipProvider>
     </AuthProvider>
