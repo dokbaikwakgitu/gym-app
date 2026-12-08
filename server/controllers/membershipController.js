@@ -43,6 +43,7 @@ export const createMemberhsip = catchAsync(async (req, res, next) => {
   const pastCount = await prisma.membership.count({
     where: { userId: req.user.id },
   });
+
   if (plan.isFirstTimeOnly && pastCount > 0) {
     return next(new AppError('This plan is for first-time members only', 403));
   }
@@ -72,6 +73,14 @@ export const createMemberhsip = catchAsync(async (req, res, next) => {
 
 export const getMyMembership = catchAsync(async (req, res, next) => {
   const currentUserId = Number(req.user.id);
+  const now = new Date();
+
+  const expiringMembership = await prisma.membership.updateMany({
+    where: { userId: currentUserId, status: 'active', endDate: { lt: now } },
+    data: {
+      status: 'expired',
+    },
+  });
 
   const membershipUser = await prisma.membership.findMany({
     where: { userId: currentUserId },
@@ -83,5 +92,3 @@ export const getMyMembership = catchAsync(async (req, res, next) => {
     data: { membership: membershipUser },
   });
 });
-
-

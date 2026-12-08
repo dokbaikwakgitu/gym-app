@@ -79,6 +79,18 @@ export const bookingClass = catchAsync(async (req, res, next) => {
 
 export const getMyBooking = catchAsync(async (req, res, next) => {
   const currentUserId = Number(req.user.id);
+  const now = new Date();
+
+  const expiringBooked = await prisma.booking.updateMany({
+    where: {
+      userId: currentUserId,
+      status: 'upcoming',
+      gymClass: { startAt: { lt: now } },
+    },
+    data: {
+      status: 'completed',
+    },
+  });
 
   const classBooked = await prisma.booking.findMany({
     //#findMany never return falsy
