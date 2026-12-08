@@ -7,7 +7,7 @@ import {
 import { Button } from './ui/button.jsx';
 import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar';
 import { useAuth } from '@/context/AuthContext.jsx';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 
 function AvatarCircle({}) {
   const { user, setUser, isLoading, logout } = useAuth();
@@ -36,19 +36,23 @@ function AvatarCircle({}) {
           My Profile
         </DropdownMenuItem>
         {/* //--------------------NEW SECTION-------------------- */}
-        <DropdownMenuItem
-          className="cursor-pointer bg-accent"
-          onClick={() => navigate('/my-membership')}
-        >
-          My Membership
-        </DropdownMenuItem>
-        {/* //--------------------NEW SECTION-------------------- */}
-        <DropdownMenuItem
-          className="cursor-pointer bg-accent"
-          onClick={() => navigate('/my-bookings')}
-        >
-          My Booking
-        </DropdownMenuItem>
+        {user.role === 'user' && (
+          <>
+            <DropdownMenuItem
+              className="cursor-pointer bg-accent"
+              onClick={() => navigate('/my-membership')}
+            >
+              My Membership
+            </DropdownMenuItem>
+            {/* //--------------------NEW SECTION-------------------- */}
+            <DropdownMenuItem
+              className="cursor-pointer bg-accent"
+              onClick={() => navigate('/my-bookings')}
+            >
+              My Booking
+            </DropdownMenuItem>
+          </>
+        )}
         {/* //--------------------NEW SECTION-------------------- */}
         <DropdownMenuItem
           className="cursor-pointer bg-accent"

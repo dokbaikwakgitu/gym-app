@@ -21,8 +21,10 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import api from '@/api/axios';
 import { Spinner } from '@/components/ui/spinner';
+import { useNavigate } from 'react-router-dom';
 
 function LoginDialog({ open, onOpenChange, setUser }) {
+  const navigate = useNavigate();
   const [login, setLogin] = useState({
     name: '',
     password: '',
@@ -46,9 +48,15 @@ function LoginDialog({ open, onOpenChange, setUser }) {
 
     try {
       const res = await api.post('/auth/login', login);
-      setUser(res.data.data.user);
+
+      const loggedInUser = res.data.data.user;
+      setUser(loggedInUser);
       setLogin({ name: '', password: '', email: '' });
       onOpenChange(false);
+
+      if (loggedInUser.role === 'admin') {
+        navigate('/admin/dashboard');
+      }
     } catch (err) {
       setErr(err.response?.data?.message || 'Something went wrong!');
       console.error('Full login error:', err);

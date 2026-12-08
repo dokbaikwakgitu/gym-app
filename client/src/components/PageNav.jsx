@@ -4,9 +4,8 @@ import { Button } from './ui/button.jsx';
 import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import Nav from './Nav.jsx';
-import { reviews } from './Reviews.jsx'; //might fetch from database... maybe ...probably
 import LoginDialog from '../pages/LoginDialog.jsx';
-
+import AdminModeToggle from './AdminModeToggle.jsx';
 import { useAuth } from '@/context/AuthContext.jsx';
 import DropdownBurger from './DropdownBurger.jsx';
 import AvatarCircle from './AvatarCircle.jsx';
@@ -26,7 +25,10 @@ function PageNav() {
         {/* //--------------------NEW SECTION-------------------- */}
         {!isLoading &&
           (user ? (
-            <AvatarCircle />
+            <div className="flex gap-2">
+              {user.role === 'admin' && <AdminModeToggle className="" />}
+              <AvatarCircle />
+            </div>
           ) : (
             <Button
               variant="default"

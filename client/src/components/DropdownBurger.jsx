@@ -1,9 +1,17 @@
-import { DropdownMenuContent, DropdownMenuTrigger, DropdownMenu } from './ui/dropdown-menu.jsx';
+import {
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+  DropdownMenu,
+} from './ui/dropdown-menu.jsx';
 import { Button } from './ui/button.jsx';
 import { Menu, X } from 'lucide-react';
 import Nav from './Nav.jsx';
+import { useAuth } from '@/context/AuthContext.jsx';
+import AdminNav from './AdminNav.jsx';
 
 function DropdownBurger({ isOpen, setIsOpen }) {
+  const { user } = useAuth();
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -15,7 +23,11 @@ function DropdownBurger({ isOpen, setIsOpen }) {
       </DropdownMenuTrigger>
 
       <DropdownMenuContent>
-        <Nav className="flex flex-col gap-2 p-2 " />
+        {user?.role === 'admin' ? (
+          <AdminNav className="flex flex-col gap-2 p-2 " />
+        ) : (
+          <Nav className="flex flex-col gap-2 p-2 " />
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );
