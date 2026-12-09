@@ -11,6 +11,7 @@ import planRoute from './routes/planRoute.js';
 import bookingRoute from './routes/bookingRoute.js';
 import locationRoute from './routes/LocationRoute.js';
 import enquiryRoute from './routes/enquiryRoute.js';
+import statRoute from './routes/statRoute.js';
 
 import { globalErrorHandler } from './controllers/errorController.js';
 const app = express();
@@ -41,6 +42,7 @@ app.use('/api/v1/classes', classRoute);
 app.use('/api/v1/plans', planRoute);
 app.use('/api/v1/locations', locationRoute);
 app.use('/api/v1/enquiries', enquiryRoute);
+app.use('/api/v1/stats', statRoute);
 
 //---------------ERROR HANDLER: must be the last middleware-----------------
 app.use(globalErrorHandler);
