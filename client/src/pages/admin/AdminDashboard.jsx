@@ -2,27 +2,26 @@ import Section from '@/components/Section';
 import { useEffect, useState } from 'react';
 import api from '@/api/axios';
 import { Spinner } from '@/components/ui/spinner';
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
+import StatCard from './StatCard';
+import { useSearchParams } from 'react-router-dom';
+import AdminSelectFilter from '@/components/AdminSelectFilter';
 
 function AdminDashboard() {
   const [err, setErr] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [stat, setAdminStats] = useState(null);
+  // const [month, setMonth] = useState('');
+  // const [year, setYear] = useState('');
+  const [searchParams, setSearchParams] = useSearchParams();
+  const month = Number(searchParams.get('month') || new Date().getMonth()); 
+  const year = Number(searchParams.get('year') || new Date().getFullYear());
 
   useEffect(() => {
     async function fetchAdminStats() {
       try {
         setIsLoading(true);
         setErr('');
-        const res = await api.get('/stats');
+        const res = await api.get('/stats', { params: { month, year } });
         setAdminStats(res.data.data);
       } catch (error) {
         setErr(error.response?.data.message || 'something gone wrong!!');
@@ -32,7 +31,13 @@ function AdminDashboard() {
     }
 
     fetchAdminStats();
-  }, []);
+  }, [month, year]);
+
+  const handleFilterChange = (key, value) => {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set(key, value);
+    setSearchParams(nextParams);
+  };
 
   if (err) return <p className="text-red-600">{err}</p>;
   if (!stat) return <Spinner className="size-7" />;
@@ -62,20 +67,15 @@ function AdminDashboard() {
           Welcome back! Here is what is happening at the gym today.
         </p>
       </div>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {statCard.map((card) => (
-          <Card key={card.id}>
-            <CardHeader className="pb-2">
-              <CardTitle className="text-sm font-medium text-muted-foreground">
-                {card.title}
-              </CardTitle>
-            </CardHeader>
-            <CardContent>
-              <div className="text-3xl font-bold">{card.value}</div>
-            </CardContent>
-          </Card>
-        ))}
-      </div>
+      <AdminSelectFilter
+        onFilterChange={handleFilterChange}
+        month={month}
+        year={year}
+      />
+      
+      <StatCard statCard={statCard} />
+
+      <div className="mt-5"></div>
     </Section>
   );
 }

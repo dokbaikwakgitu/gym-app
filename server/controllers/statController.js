@@ -5,22 +5,33 @@ import z from 'zod';
 
 export const getAdminStats = catchAsync(async (req, res, next) => {
   const now = new Date();
-  const startOfMonth = new Date(now.getFullYear(), now.getMonth(), 1);
-  const startOfNextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  const month =
+    req.query.month !== undefined ? Number(req.query.month) : now.getMonth();
+  const year =
+    req.query.year !== undefined ? Number(req.query.year) : now.getFullYear();
 
-  const [newMemberships, activeMemberships, totalBookings, newBooking] =
-    await Promise.all([
-      prisma.membership.findMany({
-        where: { status: 'active', createdAt: { gte: startOfMonth } },
-        include: { plan: { select: { price: true } } },
-      }),
-      prisma.membership.count({ where: { status: 'active' } }),
-      prisma.booking.count(),
-      prisma.booking.findMany({
-        where: { bookedAt: { gte: startOfMonth, lt: startOfNextMonth } },
-        include: { gymClass: { select: { price: true } } },
-      }),
-    ]);
+  const startOfMonth = new Date(year, month, 1);
+  const startOfNextMonth = new Date(year, month + 1, 1);
+
+  const [newMemberships, newBooking] = await Promise.all([
+    prisma.membership.findMany({
+      where: {
+        status: { not: 'cancelled' },
+        createdAt: { gte: startOfMonth, lt: startOfNextMonth },
+      },
+      include: { plan: { select: { price: true } } },
+    }),
+    prisma.booking.findMany({
+      where: {
+        status: { not: 'cancelled' },
+        bookedAt: { gte: startOfMonth, lt: startOfNextMonth },
+      },
+      include: { gymClass: { select: { price: true } } },
+    }),
+  ]);
+
+  const activeMemberships = newMemberships.length;
+  const totalBookings = newBooking.length;
 
   const membershipRevenue = newMemberships.reduce(
     (sum, item) => sum + Number(item.plan.price),
