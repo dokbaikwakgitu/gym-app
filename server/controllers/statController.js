@@ -13,6 +13,14 @@ export const getAdminStats = catchAsync(async (req, res, next) => {
   const startOfMonth = new Date(year, month, 1);
   const startOfNextMonth = new Date(year, month + 1, 1);
 
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+  const chartData = Array.from({ length: daysInMonth }, (_, i) => ({
+    day: `Day ${i + 1}`,
+    membershipRevenue: 0,
+    bookingRevenue: 0,
+  }));
+  // [{0},{1},{2}]
+
   const [newMemberships, newBooking] = await Promise.all([
     prisma.membership.findMany({
       where: {
@@ -43,6 +51,16 @@ export const getAdminStats = catchAsync(async (req, res, next) => {
     0,
   );
 
+  newMemberships.forEach((item) => {
+    const dayIndex = new Date(item.createdAt).getDate() - 1;
+    chartData[dayIndex].membershipRevenue += Number(item.plan.price);
+  });
+
+  newBooking.forEach((item) => {
+    const dayIndex = new Date(item.bookedAt).getDate() - 1;
+    chartData[dayIndex].bookingRevenue += Number(item.gymClass.price);
+  });
+
   res.status(200).json({
     status: 'success',
     data: {
@@ -50,6 +68,7 @@ export const getAdminStats = catchAsync(async (req, res, next) => {
       membershipRevenue,
       totalBookings,
       bookingRevenue,
+      chartData,
     },
   });
 });

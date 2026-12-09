@@ -5,6 +5,7 @@ import { Spinner } from '@/components/ui/spinner';
 import StatCard from './StatCard';
 import { useSearchParams } from 'react-router-dom';
 import AdminSelectFilter from '@/components/AdminSelectFilter';
+import RevenueChart from './RevenueChart';
 
 function AdminDashboard() {
   const [err, setErr] = useState('');
@@ -13,7 +14,7 @@ function AdminDashboard() {
   // const [month, setMonth] = useState('');
   // const [year, setYear] = useState('');
   const [searchParams, setSearchParams] = useSearchParams();
-  const month = Number(searchParams.get('month') || new Date().getMonth()); 
+  const month = Number(searchParams.get('month') || new Date().getMonth());
   const year = Number(searchParams.get('year') || new Date().getFullYear());
 
   useEffect(() => {
@@ -72,10 +73,11 @@ function AdminDashboard() {
         month={month}
         year={year}
       />
-      
+
       <StatCard statCard={statCard} />
 
       <div className="mt-5"></div>
+      <RevenueChart data={stat.chartData} />
     </Section>
   );
 }
