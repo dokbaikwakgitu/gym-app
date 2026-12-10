@@ -11,9 +11,13 @@ const STATUS_STYLES = {
 };
 
 function BookingList({ status, emptyMessage }) {
-  const { myBooking, isLoading, err } = useBooking();
+  const { myBooking, isLoading, err, fetchMyBooking } = useBooking();
   const bookingFilter =
     myBooking?.filter((item) => item.status === status) || [];
+
+  useEffect(() => {
+    fetchMyBooking();
+  }, []);
 
   if (isLoading) return <Spinner className="size-4" />;
   if (err) return <p>{err}</p>;

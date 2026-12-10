@@ -10,29 +10,29 @@ function BookingProvider({ children }) {
   const [err, setErr] = useState('');
   const [myBooking, setMyBooking] = useState(null);
 
-  useEffect(() => {
-    async function fetchMyBooking() {
-      try {
-        setIsLoading(true);
-        setErr('');
-        const res = await api.get('/bookings');
+  async function fetchMyBooking() {
+    try {
+      setIsLoading(true);
+      setErr('');
+      const res = await api.get('/bookings');
 
-        setMyBooking(res.data.data.classBooked);
-      } catch (error) {
-        setErr(
-          error?.response?.data?.message ||
-            'There is an error loading the data...',
-        );
-      } finally {
-        setIsLoading(false);
-      }
+      setMyBooking(res.data.data.classBooked);
+    } catch (error) {
+      setErr(
+        error?.response?.data?.message ||
+          'There is an error loading the data...',
+      );
+    } finally {
+      setIsLoading(false);
     }
+  }
 
+  useEffect(() => {
     fetchMyBooking();
   }, [user?.id]);
 
   return (
-    <BookingContext.Provider value={{ myBooking, isLoading, err }}>
+    <BookingContext.Provider value={{ myBooking, isLoading, err, fetchMyBooking }}>
       {children}
     </BookingContext.Provider>
   );

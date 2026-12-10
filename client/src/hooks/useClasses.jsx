@@ -13,6 +13,7 @@ export function useClasses({
   const [error, setError] = useState('');
 
   const fetchClasses = useCallback(async () => {
+    const now = new Date();
     try {
       setIsLoading(true);
       setError('');
@@ -22,6 +23,7 @@ export function useClasses({
 
       const res = await api.get('/classes', { params });
       setClasses(res.data.data.classes);
+      
       setTotalPages(res.data.totalPages);
     } catch (err) {
       setError(
@@ -42,6 +44,6 @@ export function useClasses({
     totalPages,
     isLoading,
     error,
-    refetch: fetchClasses,
+    fetchClasses,
   };
 }
