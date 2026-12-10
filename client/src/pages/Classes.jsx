@@ -7,18 +7,26 @@ import api from '../api/axios';
 import { Spinner } from '../components/ui/spinner';
 import ClassCard from '../components/ClassCard';
 import { useSearchParams } from 'react-router-dom';
+import { useClasses } from '@/hooks/useClasses';
 
 function Classes() {
-  const [classes, setClasses] = useState([]);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState('');
   const [searchParams, setSearchParams] = useSearchParams();
-  const [totalPages, setTotalPages] = useState(1);
 
-  //deafult query params
   const page = Number(searchParams.get('page')) || 1;
   const isLadiesOnly = searchParams.get('isLadiesOnly') === 'true';
   const sort = searchParams.get('sort') || '-createdAt';
+
+  const { classes, totalPages, isLoading, error } = useClasses({
+    page,
+    isLadiesOnly,
+    sort,
+  });
+  // const [classes, setClasses] = useState([]);
+  // const [isLoading, setIsLoading] = useState(false);
+  // const [error, setError] = useState('');
+  // const [totalPages, setTotalPages] = useState(1);
+
+  //default query params
 
   useEffect(
     function () {
