@@ -144,10 +144,16 @@ export const deleteClass = catchAsync(async (req, res, next) => {
     return next(new AppError('Invalid ID format', 400));
   }
 
-  const result = await prisma.class.update({
+  const updateDelete = await prisma.class.update({
     where: { id },
     data: { deletedAt: new Date() },
   });
+
+  const updateStatus = await prisma.booking.updateMany({
+    where: { classId: id, status: 'upcoming' },
+    data: { status: 'cancelled' },
+  });
+
 
   //2.success deleting
   res.status(204).send();
