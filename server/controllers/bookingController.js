@@ -29,14 +29,14 @@ export const bookingClass = catchAsync(async (req, res, next) => {
     },
   });
 
-  if (!membership) {
-    return next(
-      new AppError(
-        'You dont have membership yet! please buy membership plan first',
-        403,
-      ),
-    );
-  }
+  // if (!membership) {
+  //   return next(
+  //     new AppError(
+  //       'You dont have membership yet! please buy membership plan first',
+  //       403,
+  //     ),
+  //   );
+  // }
 
   // find the class by that id
   const gymClass = await prisma.class.findFirst({

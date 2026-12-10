@@ -24,7 +24,7 @@ export const getAllClasses = catchAsync(async (req, res, next) => {
   const limit = Math.max(1, Number(req.query.limit) || 3);
   const skip = (page - 1) * limit;
 
-  const where = { startAt: { gt: new Date() } };
+  const where = { startAt: { gt: new Date() }, deletedAt: null };
   if (req.query.isLadiesOnly === 'true') {
     //url query always arrive as string...
     where.isLadiesOnly = true;
@@ -88,7 +88,7 @@ export const getClass = catchAsync(async (req, res, next) => {
   }
 
   const foundClass = await prisma.class.findUnique({
-    where: { id },
+    where: { id, deletedAt: null },
     include: { location: true },
   });
 
@@ -104,6 +104,7 @@ export const getClass = catchAsync(async (req, res, next) => {
   });
 });
 
+//--------------------NEW SECTION--------------------
 export const updateClass = catchAsync(async (req, res, next) => {
   const id = Number(req.params.id);
 
@@ -143,9 +144,16 @@ export const deleteClass = catchAsync(async (req, res, next) => {
     return next(new AppError('Invalid ID format', 400));
   }
 
-  const result = await prisma.class.delete({
+  const updateDelete = await prisma.class.update({
     where: { id },
+    data: { deletedAt: new Date() },
   });
+
+  const updateStatus = await prisma.booking.updateMany({
+    where: { classId: id, status: 'upcoming' },
+    data: { status: 'cancelled' },
+  });
+
 
   //2.success deleting
   res.status(204).send();

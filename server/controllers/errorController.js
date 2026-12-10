@@ -2,7 +2,7 @@ import AppError from '../utils/appError.js';
 
 //--------------------NEW SECTION--------------------
 // Prisma: wrong type/missing value passed to a query, e.g. email: {}
-const handlePrismaValidationError = () => {
+const handlePrismaValidationError = (err) => {
   return new AppError('Invalid input data', 400);
 };
 
@@ -59,7 +59,7 @@ const normalizeError = (err) => {
   if (err instanceof AppError) return err;
 
   if (err.name === 'PrismaClientValidationError')
-    return handlePrismaValidationError();
+    return handlePrismaValidationError(err);
   if (err.code === 'P2002') return handlePrismaDuplicate(err);
   if (err.code === 'P2003') return handlePrismaForeignKeyError();
   if (err.code === 'P2025') return handlePrismaNotFound();

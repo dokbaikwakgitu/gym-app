@@ -85,6 +85,7 @@ model Class {
   price           Int      @default(0) @map("price")
   locationId      Int      @map("location_id")
   isLadiesOnly    Boolean  @default(false) @map("is_ladies_only")
+  deletedAt       DateTime? @map("deleted_at")
   
   location Location? @relation(fields: [locationId], references: [id])
   bookings Booking[]
@@ -112,7 +113,7 @@ model Booking {
   userId   Int      @map("user_id")
   classId  Int      @map("class_id")
   bookedAt DateTime @default(now()) @map("booked_at")
-  status   String   @default("booked") @db.VarChar(20)
+  status   String   @default("upcoming") @db.VarChar(20)
 
   user     User  @relation(fields: [userId], references: [id])
   gymClass Class @relation(fields: [classId], references: [id])

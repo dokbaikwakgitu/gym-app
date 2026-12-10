@@ -10,12 +10,32 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import Section from '@/components/Section';
+import { useEffect, useState } from 'react';
+import api from '@/api/axios';
 
 function AdminClasses() {
-  const { classes, isLoading, error, refetch } = useClasses({
+  const { classes, isLoading, error, fetchClasses } = useClasses({
     limit: 20,
     sort: 'startAt',
   });
+  const [deleteError, setDeleteError] = useState('');
+  const [deleteId, setDeleteId] = useState(null);
+
+  async function handleDelete(id) {
+    try {
+      setDeleteError('');
+      setDeleteId(id);
+      await api.delete(`/classes/${id}`);
+      await fetchClasses();
+    } catch (error) {
+      setDeleteError(
+        error?.response?.data?.message ||
+          'There is something wrong. While Deleting',
+      );
+    } finally {
+      setDeleteId(null);
+    }
+  }
 
   return (
     <Section>
@@ -38,7 +58,10 @@ function AdminClasses() {
         </div>
       )}
 
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <p className="text-sm text-destructive mb-2">{error}</p>}
+      {deleteError && (
+        <p className="text-sm text-destructive mb-2">{deleteError}</p>
+      )}
 
       {!isLoading && !error && (
         <div className="rounded-md border bg-background shadow-sm">
@@ -84,7 +107,13 @@ function AdminClasses() {
                       {item.isLadiesOnly ? 'Ladies Only' : 'Open'}
                     </TableCell>
                     <TableCell className="text-right">
-                      <Button variant="destructive" size="sm">
+                      <Button
+                        variant="destructive"
+                        size="sm"
+                        value={item.value}
+                        disabled={deleteId === item.id}
+                        onClick={() => handleDelete(item.id)}
+                      >
                         Delete
                       </Button>
                     </TableCell>
