@@ -36,7 +36,7 @@ function AvatarCircle({}) {
           My Profile
         </DropdownMenuItem>
         {/* //--------------------NEW SECTION-------------------- */}
-        {user.role === 'user' && (
+        {user.role === 'member' && (
           <>
             <DropdownMenuItem
               className="cursor-pointer bg-accent"
