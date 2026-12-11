@@ -6,6 +6,7 @@ import api from '@/api/axios';
 import AdminClassTable from '@/components/AdminClassTable';
 import AdminCreateClassDialog from '@/components/AdminCreateClassDialog';
 import { Button } from '@/components/ui/button';
+import AdminUpdateClassDialog from '@/components/AdminUpdateClassDialog';
 
 function AdminClasses() {
   const { classes, isLoading, error, fetchClasses } = useClasses({
@@ -15,6 +16,7 @@ function AdminClasses() {
   const [deleteError, setDeleteError] = useState('');
   const [deleteId, setDeleteId] = useState(null);
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
+  const [selectedClass, setSelectedClass] = useState('');
 
   async function handleDelete(id) {
     try {
@@ -67,7 +69,19 @@ function AdminClasses() {
 
       {!isLoading && !error && (
         <div className="rounded-md border bg-background shadow-sm">
-          <AdminClassTable deleteId={deleteId} onHandleDelete={handleDelete} />
+          <AdminClassTable
+            deleteId={deleteId}
+            onHandleDelete={handleDelete}
+            classes={classes}
+            selectedClass={selectedClass}
+            setSelectedClass={setSelectedClass}
+          />
+          <AdminUpdateClassDialog
+            setSelectedClass={setSelectedClass}
+            selectedClass={selectedClass}
+            classes={classes}
+            fetchClasses={fetchClasses}
+          />
         </div>
       )}
     </Section>

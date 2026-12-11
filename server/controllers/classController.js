@@ -113,11 +113,8 @@ export const updateClass = catchAsync(async (req, res, next) => {
   }
 
   const result = updateClassSchema.safeParse(req.body);
-  // console.log('updateClassScheme:', result);
-  // console.log('errorByZod:', result.error);
 
   if (!result.success) {
-    //zod built in property .success
     return next(new AppError(result.error.issues[0].message, 400));
   }
 
@@ -153,7 +150,6 @@ export const deleteClass = catchAsync(async (req, res, next) => {
     where: { classId: id, status: 'upcoming' },
     data: { status: 'cancelled' },
   });
-
 
   //2.success deleting
   res.status(204).send();
