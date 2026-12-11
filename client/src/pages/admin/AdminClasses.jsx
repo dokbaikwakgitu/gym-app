@@ -1,17 +1,10 @@
 import { useClasses } from '@/hooks/useClasses';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from '@/components/ui/table';
 import Section from '@/components/Section';
 import { useEffect, useState } from 'react';
 import api from '@/api/axios';
+import AdminClassTable from '@/components/AdminClassTable';
 
 function AdminClasses() {
   const { classes, isLoading, error, fetchClasses } = useClasses({
@@ -50,6 +43,7 @@ function AdminClasses() {
         </div>
 
         <Button>+ Create Class</Button>
+
       </div>
 
       {isLoading && (
@@ -65,63 +59,7 @@ function AdminClasses() {
 
       {!isLoading && !error && (
         <div className="rounded-md border bg-background shadow-sm">
-          <Table>
-            <TableHeader className="bg-accent">
-              <TableRow>
-                <TableHead>Class</TableHead>
-                <TableHead>Instructor</TableHead>
-                <TableHead>Date & Time</TableHead>
-                <TableHead>Spots</TableHead>
-                <TableHead>Type</TableHead>
-                <TableHead className="text-right">Actions</TableHead>
-              </TableRow>
-            </TableHeader>
-
-            <TableBody>
-              {classes.length === 0 ? (
-                <TableRow>
-                  <TableCell
-                    colSpan={6}
-                    className="h-24 text-center text-muted-foreground"
-                  >
-                    No classes scheduled yet.
-                  </TableCell>
-                </TableRow>
-              ) : (
-                classes.map((item) => (
-                  <TableRow key={item.id}>
-                    <TableCell className="font-medium">
-                      {item.title || item.name}
-                    </TableCell>
-                    <TableCell>{item.instructorName}</TableCell>
-                    <TableCell>
-                      {new Date(item.startAt).toLocaleString([], {
-                        dateStyle: 'medium',
-                        timeStyle: 'short',
-                      })}
-                    </TableCell>
-                    <TableCell>
-                      {item._count?.bookings ?? 0} / {item.capacity}
-                    </TableCell>
-                    <TableCell>
-                      {item.isLadiesOnly ? 'Ladies Only' : 'Open'}
-                    </TableCell>
-                    <TableCell className="text-right">
-                      <Button
-                        variant="destructive"
-                        size="sm"
-                        value={item.value}
-                        disabled={deleteId === item.id}
-                        onClick={() => handleDelete(item.id)}
-                      >
-                        Delete
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))
-              )}
-            </TableBody>
-          </Table>
+          <AdminClassTable deleteId={deleteId} onHandleDelete={handleDelete} />
         </div>
       )}
     </Section>
