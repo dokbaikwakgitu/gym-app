@@ -24,124 +24,127 @@ import AppLayout from './pages/admin/AdminLayout.jsx';
 import AdminClasses from './pages/admin/AdminClasses.jsx';
 import AdminLayout from './pages/admin/AdminLayout.jsx';
 import ProtectedAdminRoute from './components/ProtectedAdminRoute.jsx';
+import LocationProvider from './context/LocationContext.jsx';
 
 function App() {
   return (
     <AuthProvider>
-      <MembershipProvider>
-        <BookingProvider>
-          {/* //--------------------OPENER-------------------- */}
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/classes" element={<Classes />} />
-            <Route path="/pricing" element={<Pricing />} />
-            <Route path="/locate-us" element={<Location />} />
-            <Route path="/contact-us" element={<Contact />} />
-            <Route path="/my-profile" element={<MyProfile />} />
-            {/* //--------------------mymembership-------------------- */}
-            <Route
-              path="/my-membership"
-              element={
-                <ProtectedRoute>
-                  <MyMembership />
-                </ProtectedRoute>
-              }
-            >
-              <Route index element={<Navigate replace to="now-active" />} />
+      <LocationProvider>
+        <MembershipProvider>
+          <BookingProvider>
+            {/* //--------------------OPENER-------------------- */}
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/classes" element={<Classes />} />
+              <Route path="/pricing" element={<Pricing />} />
+              <Route path="/locate-us" element={<Location />} />
+              <Route path="/contact-us" element={<Contact />} />
+              <Route path="/my-profile" element={<MyProfile />} />
+              {/* //--------------------mymembership-------------------- */}
               <Route
-                path="now-active"
+                path="/my-membership"
                 element={
-                  <MembershipList
-                    status="active"
-                    emptyMessage="No active memberships."
-                  />
+                  <ProtectedRoute>
+                    <MyMembership />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<Navigate replace to="now-active" />} />
+                <Route
+                  path="now-active"
+                  element={
+                    <MembershipList
+                      status="active"
+                      emptyMessage="No active memberships."
+                    />
+                  }
+                />
+                <Route
+                  path="expired"
+                  element={
+                    <MembershipList
+                      status="expired"
+                      emptyMessage="No expired memberships."
+                    />
+                  }
+                />
+                <Route
+                  path="cancelled"
+                  element={
+                    <MembershipList
+                      status="cancelled"
+                      emptyMessage="No cancelled memberships."
+                    />
+                  }
+                />
+              </Route>
+              {/* //--------------------My Booking-------------------- */}
+              <Route
+                path="/my-bookings"
+                element={
+                  <ProtectedRoute>
+                    <MyBooking />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<Navigate replace to="upcoming" />} />
+                <Route
+                  path="upcoming"
+                  element={
+                    <BookingList
+                      status="upcoming"
+                      emptyMessage="No Upcoming Class."
+                    />
+                  }
+                />
+                <Route
+                  path="completed"
+                  element={
+                    <BookingList
+                      status="completed"
+                      emptyMessage="No Completed Class."
+                    />
+                  }
+                />
+                <Route
+                  path="cancelled"
+                  element={
+                    <BookingList
+                      status="cancelled"
+                      emptyMessage="No Cancelled Class."
+                    />
+                  }
+                />
+              </Route>
+              {/* //--------------------cHECKOUT-------------------- */}
+              <Route
+                path="/checkout/:type/:id"
+                element={
+                  <ProtectedRoute>
+                    <Checkout />
+                  </ProtectedRoute>
                 }
               />
+              <Route path="*" element={<h1>404 — page not found</h1>} />
+              {/* //--------------------adminRoute-------------------- */}
               <Route
-                path="expired"
+                path="/admin"
                 element={
-                  <MembershipList
-                    status="expired"
-                    emptyMessage="No expired memberships."
-                  />
+                  <ProtectedAdminRoute>
+                    <AdminLayout />
+                  </ProtectedAdminRoute>
                 }
-              />
-              <Route
-                path="cancelled"
-                element={
-                  <MembershipList
-                    status="cancelled"
-                    emptyMessage="No cancelled memberships."
-                  />
-                }
-              />
-            </Route>
-            {/* //--------------------My Booking-------------------- */}
-            <Route
-              path="/my-bookings"
-              element={
-                <ProtectedRoute>
-                  <MyBooking />
-                </ProtectedRoute>
-              }
-            >
-              <Route index element={<Navigate replace to="upcoming" />} />
-              <Route
-                path="upcoming"
-                element={
-                  <BookingList
-                    status="upcoming"
-                    emptyMessage="No Upcoming Class."
-                  />
-                }
-              />
-              <Route
-                path="completed"
-                element={
-                  <BookingList
-                    status="completed"
-                    emptyMessage="No Completed Class."
-                  />
-                }
-              />
-              <Route
-                path="cancelled"
-                element={
-                  <BookingList
-                    status="cancelled"
-                    emptyMessage="No Cancelled Class."
-                  />
-                }
-              />
-            </Route>
-            {/* //--------------------cHECKOUT-------------------- */}
-            <Route
-              path="/checkout/:type/:id"
-              element={
-                <ProtectedRoute>
-                  <Checkout />
-                </ProtectedRoute>
-              }
-            />
-            <Route path="*" element={<h1>404 — page not found</h1>} />
-            {/* //--------------------adminRoute-------------------- */}
-            <Route
-              path="/admin"
-              element={
-                <ProtectedAdminRoute>
-                  <AdminLayout />
-                </ProtectedAdminRoute>
-              }
-            >
-              <Route index element={<Navigate replace to="dashboard" />} />
-              <Route path="dashboard" element={<AdminDashboard />} />
-              <Route path="classes" element={<AdminClasses />} />
-              <Route path="memberships" element={<AdminMembers />} />
-            </Route>
-            {/* //--------------------CLOSER-------------------- */}
-          </Routes>
-        </BookingProvider>
-      </MembershipProvider>
+              >
+                <Route index element={<Navigate replace to="dashboard" />} />
+                <Route path="dashboard" element={<AdminDashboard />} />
+                <Route path="classes" element={<AdminClasses />} />
+                <Route path="memberships" element={<AdminMembers />} />
+              </Route>
+              {/* //--------------------CLOSER-------------------- */}
+            </Routes>
+          </BookingProvider>
+        </MembershipProvider>
+      </LocationProvider>
     </AuthProvider>
   );
 }

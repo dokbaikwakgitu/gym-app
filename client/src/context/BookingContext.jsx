@@ -41,7 +41,7 @@ function BookingProvider({ children }) {
 export function useBooking() {
   const context = useContext(BookingContext);
   if (context === undefined)
-    throw new Error('Booking was used outside of Auth Provider');
+    throw new Error('Booking was used outside of Booking Provider');
 
   return context;
 }
