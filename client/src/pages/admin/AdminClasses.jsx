@@ -1,10 +1,11 @@
 import { useClasses } from '@/hooks/useClasses';
 import { Spinner } from '@/components/ui/spinner';
-import { Button } from '@/components/ui/button';
 import Section from '@/components/Section';
 import { useEffect, useState } from 'react';
 import api from '@/api/axios';
 import AdminClassTable from '@/components/AdminClassTable';
+import AdminCreateClassDialog from '@/components/AdminCreateClassDialog';
+import { Button } from '@/components/ui/button';
 
 function AdminClasses() {
   const { classes, isLoading, error, fetchClasses } = useClasses({
@@ -13,6 +14,7 @@ function AdminClasses() {
   });
   const [deleteError, setDeleteError] = useState('');
   const [deleteId, setDeleteId] = useState(null);
+  const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
 
   async function handleDelete(id) {
     try {
@@ -42,8 +44,14 @@ function AdminClasses() {
           </p>
         </div>
 
-        <Button>+ Create Class</Button>
-
+        <Button onClick={() => setIsCreateDialogOpen(true)}>
+          + Create Class
+        </Button>
+        <AdminCreateClassDialog
+          isCreateDialogOpen={isCreateDialogOpen}
+          setIsCreateDialogOpen={setIsCreateDialogOpen}
+          fetchClasses={fetchClasses}
+        />
       </div>
 
       {isLoading && (

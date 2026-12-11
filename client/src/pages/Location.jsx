@@ -4,63 +4,11 @@ import Section from '../components/Section';
 import LocationCard from '../components/LocationCard';
 import { use, useEffect, useState } from 'react';
 import api from '../api/axios';
-
-// const dummyLocation = [
-//   {
-//     id: 1,
-//     name: 'CatGym Gong Badak',
-//     state: 'Terengganu',
-//     district: 'Kuala Nerus',
-//     address: 'Lot 12, Jalan Gong Badak, 21300 Kuala Nerus, Terengganu',
-//     hours: '6:00 AM – 11:00 PM',
-//     phone: '+60 12-345 6789',
-//     position: { lat: 5.3984, lng: 103.0744 },
-//     embedUrl: 'https://www.google.com/maps?q=5.3984,103.0744&z=15&output=embed',
-//   },
-//   {
-//     id: 2,
-//     name: 'CatGym Kampung Jambu',
-//     state: 'Pahang',
-//     district: 'Pekan',
-//     address: 'Lot 12, Kampung Jambu, 26600 Pekan, Pahang',
-//     hours: '8:00 AM – 1:00 AM',
-//     phone: '+60 12-444 4664',
-//     position: {
-//       lat: 3.54293,
-//       lng: 103.3847,
-//     },
-//     embedUrl:
-//       'https://www.google.com/maps?q=3.54293,103.3847&z=15&output=embed',
-//   },
-// ];
+import { useLocation } from '@/context/LocationContext';
 
 function Location() {
-  const [locs, setLocs] = useState([]); //all location object array
-  const [location, setLocation] = useState(null); //single location
-  const [isLoading, setIsLoading] = useState(false);
-  const [err, setErr] = useState('');
-
-  useEffect(function () {
-    async function locationFetch() {
-      try {
-        setIsLoading(true);
-        setErr('');
-        const res = await api.get('/locations');
-        const data = res.data.data.locations;
-        setLocs(data);
-        setLocation(data[0] || null);
-      } catch (err) {
-        console.dir(err);
-        setErr(
-          err.response?.data?.message || 'There was an error loading data...',
-        );
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    locationFetch();
-  }, []);
+  //locs,location,setLocs
+  const { locs, location, setLocation } = useLocation();
 
   return (
     <main className="min-h-screen flex flex-col bg-accent">
