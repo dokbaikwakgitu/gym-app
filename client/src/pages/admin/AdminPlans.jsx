@@ -5,6 +5,7 @@ import { usePlan } from '@/context/PlanContext';
 import { useEffect, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import api from '@/api/axios';
+import AdminEditPlansDialog from '@/components/AdminEditPlansDialog';
 
 function AdminPlans() {
   const { isLoading, plan, err, fetchPlan } = usePlan();
@@ -13,9 +14,6 @@ function AdminPlans() {
   const [deleteErr, setDeleteErr] = useState('');
   const [isDeleted, setIsDeleted] = useState(false);
 
-  //so handle delete, the logic gonna be soemthing like the user press delete button ,
-  // it send id of the item been deleted. handle delete fetch the api.deteled along witht the id
-  //it then reftch the plan
   async function handleDelete(id) {
     try {
       setIsDeleted(true);
@@ -111,6 +109,10 @@ function AdminPlans() {
         </>
       )}
       {err && <p className="text-destructive">{err}</p>}
+      <AdminEditPlansDialog
+        selectedPlan={selectedPlan}
+        setSelectedPlan={setSelectedPlan}
+      />
     </Section>
   );
 }
