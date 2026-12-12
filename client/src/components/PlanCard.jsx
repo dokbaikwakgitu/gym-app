@@ -12,8 +12,7 @@ import { Button } from './ui/button';
 import { BadgeCheck } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-
-function PlanCard({ plan }) {
+function PlanCard({ plan, renderCustomButtons }) {
   const navigate = useNavigate();
 
   return (
@@ -45,9 +44,13 @@ function PlanCard({ plan }) {
           <p>Quota:{plan.quota}</p>
         </CardContent>
         <CardFooter>
-          <Button onClick={() => navigate('/checkout/plan/' + plan.id)}>
-            View More
-          </Button>
+          {renderCustomButtons ? (
+            renderCustomButtons(plan)
+          ) : (
+            <Button onClick={() => navigate('/checkout/plan/' + plan.id)}>
+              View More
+            </Button>
+          )}
         </CardFooter>
       </Card>
     </div>
