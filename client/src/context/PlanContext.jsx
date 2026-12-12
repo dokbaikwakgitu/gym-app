@@ -8,28 +8,28 @@ function PlanProvider({ children }) {
   const [plan, setPlan] = useState([]);
   const [err, setErr] = useState('');
 
-  useEffect(function () {
-    async function fetchPlan() {
-      try {
-        setIsLoading(true);
-        const res = await api.get('/plans');
-        console.log(res.data.data);
+  async function fetchPlan() {
+    try {
+      setIsLoading(true);
+      const res = await api.get('/plans');
+      console.log(res.data.data);
 
-        setPlan(res.data.data);
-      } catch (error) {
-        setErr(
-          error.response?.data?.message || 'There was an error loading data...',
-        );
-      } finally {
-        setIsLoading(false);
-      }
+      setPlan(res.data.data);
+    } catch (error) {
+      setErr(
+        error.response?.data?.message || 'There was an error loading data...',
+      );
+    } finally {
+      setIsLoading(false);
     }
+  }
 
+  useEffect(function () {
     fetchPlan();
   }, []);
   return (
     <PlanContext.Provider
-      value={{ setIsLoading, setPlan, setErr, isLoading, plan, err }}
+      value={{ setIsLoading, setPlan, setErr, isLoading, plan, err, fetchPlan }}
     >
       {children}
     </PlanContext.Provider>
