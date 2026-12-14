@@ -55,3 +55,50 @@ export const getPlan = catchAsync(async (req, res, next) => {
     data: { plan },
   });
 });
+
+export const deletePlan = catchAsync(async (req, res, next) => {
+  const id = Number(req.params.id);
+
+  if (!Number.isSafeInteger(id) || id <= 0) {
+    return next(new AppError('Invalid Id', 400));
+  }
+
+  const plan = await prisma.plan.findUnique({ where: { id } });
+  if (!plan) return next(new AppError('No plan found with that id.', 404));
+
+  await prisma.plan.delete({
+    where: { id },
+  });
+
+  res.status(204).send();
+});
+
+export const updatePlan = catchAsync(async (req, res, next) => {
+  const updatePlanScheme = createPlanSchema.partial();
+  const planId = Number(req.params.id);
+
+  if (!Number.isSafeInteger(planId) || planId <= 0) {
+    return next(new AppError('Invalid Id', 400));
+  }
+
+  const editInfo = updatePlanScheme.safeParse(req.body);
+
+  if (!editInfo.success) {
+    console.log(editInfo.error.issues);
+    return next(new AppError(editInfo.error.issues[0].message, 400));
+  }
+
+  if (Object.keys(editInfo.data).length === 0) {
+    return next(new AppError('Please insert at least one field', 400));
+  }
+
+  const updatedPlan = await prisma.plan.update({
+    where: { id: planId },
+    data: editInfo.data,
+  });
+
+  res.status(200).json({
+    status: 'success',
+    data: { updatedPlan },
+  });
+});

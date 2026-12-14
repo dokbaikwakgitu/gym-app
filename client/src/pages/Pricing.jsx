@@ -6,32 +6,11 @@ import { useEffect, useState } from 'react';
 import api from '../api/axios';
 import { Spinner } from '../components/ui/spinner';
 import PlanSection from '@/components/PlanSection';
+import { usePlan } from '@/context/PlanContext';
 
 function Pricing() {
-  const [isLoading, setIsLoading] = useState(false);
-  const [plan, setPlan] = useState([]);
-  const [err, setErr] = useState();
+  const { isLoading, plan, err } = usePlan();
   const [active, setActive] = useState('month');
-
-  useEffect(function () {
-    async function fetchPlan() {
-      try {
-        setIsLoading(true);
-        const res = await api.get('/plans');
-        console.log(res.data.data);
-
-        setPlan(res.data.data);
-      } catch (error) {
-        setErr(
-          error.response?.data?.message || 'There was an error loading data...',
-        );
-      } finally {
-        setIsLoading(false);
-      }
-    }
-
-    fetchPlan();
-  }, []);
 
   const monthlyPlans = plan
     .filter((p) => p.durationDays === 30)
@@ -95,9 +74,13 @@ function Pricing() {
           </div>
         ) : (
           <>
-            <PlanSection id='month' plans={monthlyPlans} title="Monthly Plans" />
-            <PlanSection id='week' plans={weeklyPlans} title="Weekly Plans" />
-            <PlanSection id='day' plans={dayPlans} title="Days Plans" />
+            <PlanSection
+              id="month"
+              plans={monthlyPlans}
+              title="Monthly Plans"
+            />
+            <PlanSection id="week" plans={weeklyPlans} title="Weekly Plans" />
+            <PlanSection id="day" plans={dayPlans} title="Days Plans" />
           </>
         )}
         {err && <p className="text-destructive">{err}</p>}
