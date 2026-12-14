@@ -25,7 +25,45 @@ const SIGNUP_LABEL = [
 ];
 
 function SignupDialog() {
-  const { isSignupOpen, setIsSignupOpen } = useAuth();
+  const navigate = useNavigate();
+  const { isSignupOpen, setIsSignupOpen, setUser } = useAuth();
+  const [signupInfo, setSignupInfo] = useState({
+    username: '',
+    email: '',
+    phone: '',
+    password: '',
+  });
+  const [signupError, setSignupError] = useState('');
+
+  async function fetchSignup(e) {
+    e.preventDefault();
+
+    try {
+      setSignupError('');
+
+      const res = await api.post('auth/signup', signupInfo);
+      setSignupInfo({
+        username: '',
+        email: '',
+        phone: '',
+        password: '',
+      });
+      setUser(res.data.data.user);
+      setIsSignupOpen(false);
+    } catch (error) {
+      setSignupError(
+        error?.response?.data?.message || 'There is a problem signing up',
+      );
+    }
+  }
+
+  function handleChange(e) {
+    const { name, value } = e.target;
+    setSignupInfo((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  }
 
   return (
     <Dialog open={isSignupOpen} onOpenChange={setIsSignupOpen}>
@@ -33,13 +71,22 @@ function SignupDialog() {
         <DialogHeader>
           <DialogTitle>Sign Up Form</DialogTitle>
         </DialogHeader>
-        <form className="flex flex-col gap-3 space-y-0">
+        <form
+          onSubmit={(e) => fetchSignup(e)}
+          className="flex flex-col gap-3 space-y-0"
+        >
           {SIGNUP_LABEL.map((item) => (
             <div key={item.id}>
               <Label className="mb-1">{item.label}</Label>
-              <Input name={item.id}></Input>
+              <Input
+                type={item.type}
+                name={item.id}
+                value={signupInfo[item.id]}
+                onChange={(e) => handleChange(e)}
+              ></Input>
             </div>
           ))}
+          {signupError && <p className="text-destructive">{signupError}</p>}
           <Button type="submit" className="w-full">
             Sign Up
           </Button>
