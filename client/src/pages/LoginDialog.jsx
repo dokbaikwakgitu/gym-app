@@ -8,13 +8,6 @@ import {
   DialogDescription,
   DialogFooter,
 } from '../components/ui/dialog';
-import {
-  Card,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-  CardContent,
-} from '@/components/ui/card';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { useState } from 'react';
@@ -22,6 +15,7 @@ import { Button } from '@/components/ui/button';
 import api from '@/api/axios';
 import { Spinner } from '@/components/ui/spinner';
 import { useNavigate } from 'react-router-dom';
+import { useAuth } from '@/context/AuthContext';
 
 function LoginDialog({ open, onOpenChange, setUser }) {
   const navigate = useNavigate();
@@ -32,6 +26,7 @@ function LoginDialog({ open, onOpenChange, setUser }) {
   });
   const [err, setErr] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const { isSignupOpen, setIsSignupOpen, setIsLoginOpen } = useAuth();
 
   function handleChange(e) {
     const { name, value } = e.target;
@@ -65,9 +60,14 @@ function LoginDialog({ open, onOpenChange, setUser }) {
     }
   }
 
+  function openSignUpDialog() {
+    setIsSignupOpen(true);
+    setIsLoginOpen(false);
+  }
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="sm:max-w-106.25 bg-amber-50">
+      <DialogContent className="sm:max-w-106.25 bg-amber-50 ">
         {isLoading ? (
           <Spinner className="size-12 mx-auto shimmer-color-gray-400" />
         ) : (
@@ -107,6 +107,16 @@ function LoginDialog({ open, onOpenChange, setUser }) {
               {err && <p className="text-sm text-red-600">{err}</p>}
               <Button type="submit">Login</Button>
             </form>
+            <div className="flex gap-3 justify-center">
+              <p className="text-accent-foreground">Didn't have account yet?</p>
+              <button
+                type="button"
+                className="font-semibold cursor-pointer"
+                onClick={() => openSignUpDialog()}
+              >
+                Sign Up
+              </button>
+            </div>
           </>
         )}
       </DialogContent>

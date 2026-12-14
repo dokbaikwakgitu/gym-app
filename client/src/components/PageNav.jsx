@@ -9,6 +9,7 @@ import AdminModeToggle from './AdminModeToggle.jsx';
 import { useAuth } from '@/context/AuthContext.jsx';
 import DropdownBurger from './DropdownBurger.jsx';
 import AvatarCircle from './AvatarCircle.jsx';
+import SignupDialog from '@/pages/SignupDialog.jsx';
 
 function PageNav() {
   const [isOpen, setIsOpen] = useState(false);
@@ -48,6 +49,7 @@ function PageNav() {
         onOpenChange={setIsLoginOpen}
         setUser={setUser}
       />
+      <SignupDialog />
     </nav>
   );
 }

@@ -7,6 +7,7 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [isLoginOpen, setIsLoginOpen] = useState(false); //for pageNav redirect to login dialog
+  const [isSignupOpen, setIsSignupOpen] = useState(false);
 
   useEffect(() => {
     async function checkAuth() {
@@ -34,7 +35,16 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider
-      value={{ user, setUser, isLoading, logout, setIsLoginOpen, isLoginOpen }}
+      value={{
+        user,
+        setUser,
+        isLoading,
+        logout,
+        setIsLoginOpen,
+        isLoginOpen,
+        setIsSignupOpen,
+        isSignupOpen,
+      }}
     >
       {children}
     </AuthContext.Provider>
