@@ -12,6 +12,7 @@ router
 router
   .route('/:id')
   .get(planController.getPlan)
-  .delete(planController.deletePlan);
+  .delete(planController.deletePlan)
+  .patch(planController.updatePlan);
 
 export default router;
