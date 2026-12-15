@@ -45,6 +45,7 @@ function LoginDialog({ open, onOpenChange, setUser }) {
       const res = await api.post('/auth/login', login);
 
       const loggedInUser = res.data.data.user;
+      localStorage.setItem('token', res.data.token);
       setUser(loggedInUser);
       setLogin({ name: '', password: '', email: '' });
       onOpenChange(false);

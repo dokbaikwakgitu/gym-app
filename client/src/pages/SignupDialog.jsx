@@ -42,6 +42,7 @@ function SignupDialog() {
       setSignupError('');
 
       const res = await api.post('auth/signup', signupInfo);
+      localStorage.setItem('token', res.data.token);
       setSignupInfo({
         username: '',
         email: '',
