@@ -9,7 +9,7 @@ import classRoute from './routes/classRoute.js';
 import membershipRoute from './routes/membershipRoute.js';
 import planRoute from './routes/planRoute.js';
 import bookingRoute from './routes/bookingRoute.js';
-import locationRoute from './routes/LocationRoute.js';
+import locationRoute from './routes/locationRoute.js';
 import enquiryRoute from './routes/enquiryRoute.js';
 import statRoute from './routes/statRoute.js';
 
