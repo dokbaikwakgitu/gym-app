@@ -20,6 +20,8 @@ const createSendToken = (user, statusCode, res) => {
       Date.now() + process.env.JWT_COOKIES_EXPIRES_IN * 1000 * 60 * 60 * 24,
     ),
     httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
   };
 
   res.cookie('jwt', token, cookieOptions);
@@ -87,17 +89,17 @@ export const login = catchAsync(async (req, res, next) => {
 });
 
 //--------------------NEW SECTION--------------------
-export const logout = async (req, res, next) => {
-  const cookieOptions = {
-    expires: new Date(Date.now() + 1000 * 10),
+export const logout = (req, res) => {
+  const isProd = process.env.NODE_ENV === 'production';
+
+  res.cookie('jwt', 'fake_token', {
+    expires: new Date(Date.now() + 10 * 1000),
     httpOnly: true,
-  };
-
-  res.cookie('jwt', 'fake_token', cookieOptions);
-
-  res.status(200).json({
-    status: 'success',
+    secure: isProd,
+    sameSite: isProd ? 'none' : 'lax',
   });
+
+  res.status(200).json({ status: 'success' });
 };
 
 //--------------------VERIFYING TOKEN--------------------
