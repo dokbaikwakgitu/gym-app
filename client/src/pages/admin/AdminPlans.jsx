@@ -6,13 +6,15 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import api from '@/api/axios';
 import AdminEditPlansDialog from '@/components/AdminEditPlansDialog';
+import AdminCreatePlanDialog from '@/components/AdminCreatePlanDialog';
 
 function AdminPlans() {
   const { isLoading, plan, err, fetchPlan } = usePlan();
   const [active, setActive] = useState('month');
   const [selectedPlan, setSelectedPlan] = useState(null);
-  const [setDeleteErr] = useState('');
+  const [deleteErr,setDeleteErr] = useState('');
   const [isDeleted, setIsDeleted] = useState(false);
+  const [isCreatePlanDialogOpen, setIsCreatePlanDialogOpen] = useState(false);
 
   async function handleDelete(id) {
     try {
@@ -69,10 +71,23 @@ function AdminPlans() {
 
   return (
     <Section>
-      <h1 className="text-3xl font-semibold tracking-tight">Manage Pricing</h1>
-      <p className="mt-2 text-muted-foreground">
-        Create, view, and remove scheduled gym classes
-      </p>
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-3xl font-semibold tracking-tight">
+            Manage Pricing
+          </h1>
+          <p className="mt-2 text-muted-foreground">
+            Create, view, and remove scheduled gym classes
+          </p>
+        </div>
+        <Button onClick={() => setIsCreatePlanDialogOpen(true)}>
+          + Create Plan
+        </Button>
+        <AdminCreatePlanDialog 
+        setIsCreatePlanDialogOpen={setIsCreatePlanDialogOpen}
+        isCreatePlanDialogOpen={isCreatePlanDialogOpen}
+        />
+      </div>
 
       <div className="flex gap-8 mt-2 font-extralight border-b-3">
         {PLAN_TABS.map((item) => (
