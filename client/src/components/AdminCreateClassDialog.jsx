@@ -6,13 +6,10 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
-  DialogTrigger,
 } from './ui/dialog';
 import { Label } from './ui/label';
 import { Input } from './ui/input';
 import api from '@/api/axios';
-import { useClasses } from '@/hooks/useClasses';
 import { useLocation } from '@/context/LocationContext';
 
 const CLASS_FIELDS = [

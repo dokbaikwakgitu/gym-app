@@ -4,7 +4,7 @@ import { useEffect } from 'react';
 import { Navigate } from 'react-router-dom';
 
 function ProtectedAdminRoute({ children }) {
-  const { user, isLoading, setIsLoginOpen } = useAuth(); // replace with your auth hook/context
+  const { user, isLoading, setIsLoginOpen } = useAuth(); 
 
   useEffect(() => {
     if (!isLoading && !user) setIsLoginOpen(true);

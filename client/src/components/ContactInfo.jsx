@@ -1,12 +1,5 @@
 import { Link } from 'react-router-dom';
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '../components/ui/card';
+import { CardDescription, CardTitle } from '../components/ui/card';
 import { Facebook } from '../components/ui/facebook';
 import { Instagram } from '../components/ui/instagram';
 import PhoneSvg from '../components/ui/phone';
