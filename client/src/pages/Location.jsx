@@ -2,8 +2,7 @@ import PageNav from '../components/PageNav';
 import Footer from '../components/Footer';
 import Section from '../components/Section';
 import LocationCard from '../components/LocationCard';
-import { use, useEffect, useState } from 'react';
-import api from '../api/axios';
+
 import { useLocation } from '@/context/LocationContext';
 
 function Location() {

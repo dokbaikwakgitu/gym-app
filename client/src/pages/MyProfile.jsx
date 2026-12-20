@@ -3,14 +3,11 @@ import PageNav from '@/components/PageNav';
 import ProfileCard from '@/components/ProfileCard';
 import ProfilePic from '@/components/ProfilePic';
 import Section from '@/components/Section';
-import { useState, useEffect } from 'react';
-import api from '@/api/axios';
+
 import { useAuth } from '@/context/AuthContext';
 
 function MyProfile() {
-  const [isLoading, setIsLoading] = useState(false);
-  const [err, setErr] = useState('');
-  // const [me, setMe] = useState({});
+
   const { user: me } = useAuth();
 
   // useEffect(() => {

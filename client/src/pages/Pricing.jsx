@@ -2,8 +2,7 @@ import PageNav from '../components/PageNav';
 import Footer from '../components/Footer';
 import Section from '../components/Section';
 
-import { useEffect, useState } from 'react';
-import api from '../api/axios';
+import { useState } from 'react';
 import { Spinner } from '../components/ui/spinner';
 import PlanSection from '@/components/PlanSection';
 import { usePlan } from '@/context/PlanContext';

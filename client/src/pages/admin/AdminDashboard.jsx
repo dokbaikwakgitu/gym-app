@@ -11,8 +11,7 @@ function AdminDashboard() {
   const [err, setErr] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [stat, setAdminStats] = useState(null);
-  // const [month, setMonth] = useState('');
-  // const [year, setYear] = useState('');
+
   const [searchParams, setSearchParams] = useSearchParams();
   const month = Number(searchParams.get('month') || new Date().getMonth());
   const year = Number(searchParams.get('year') || new Date().getFullYear());
