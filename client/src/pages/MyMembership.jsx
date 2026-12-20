@@ -1,15 +1,9 @@
 import { NavLink, Outlet } from 'react-router-dom';
-import {
-  Card,
-  CardHeader,
-  CardContent,
-  CardDescription,
-} from '@/components/ui/card';
+
 import PageNav from '@/components/PageNav';
 import Section from '@/components/Section';
 import Footer from '@/components/Footer';
-import ProtectedRoute from '@/components/ProtectedRoute';
-import { useState } from 'react';
+
 
 function MyMembership() {
   return (

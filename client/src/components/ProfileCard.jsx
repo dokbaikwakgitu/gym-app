@@ -1,29 +1,11 @@
 import { Button } from '@/components/ui/button';
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from '@/components/ui/card';
-import api from '@/api/axios';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import InfoItem from './InfoItem';
 import { useState } from 'react';
-import { Dialog, DialogTrigger } from './ui/dialog';
 import EditDialog from './EditDialog';
 
 function ProfileCard({ me }) {
-  const [err, setErr] = useState('');
   const [isEditOpen, setIsEditOpen] = useState(false);
-
-  // async function editInformation() {
-  //   try {
-  //     setErr('');
-  //     const res = await api.post('/me', info);
-  //   } catch (error) {
-  //     setErr(error.response?.data?.message);
-  //   }
-  // }
 
   return (
     <>

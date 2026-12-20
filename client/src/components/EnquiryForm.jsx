@@ -1,13 +1,6 @@
-import api from '@/api/axios';
 import {
-  Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
   CardTitle,
 } from '../components/ui/card';
-import { Link } from 'react-router-dom';
 
 import { Label } from '../components/ui/label';
 import { Input } from '@base-ui/react/input';

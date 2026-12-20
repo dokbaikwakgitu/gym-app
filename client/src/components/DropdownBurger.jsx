@@ -3,7 +3,6 @@ import {
   DropdownMenuTrigger,
   DropdownMenu,
 } from './ui/dropdown-menu.jsx';
-import { Button } from './ui/button.jsx';
 import { Menu, X } from 'lucide-react';
 import Nav from './Nav.jsx';
 import { useAuth } from '@/context/AuthContext.jsx';

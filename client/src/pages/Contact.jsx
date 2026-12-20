@@ -3,11 +3,6 @@ import Footer from '../components/Footer';
 import Section from '../components/Section';
 import {
   Card,
-  CardAction,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
 } from '../components/ui/card';
 
 import ContactInfo from '@/components/ContactInfo';

@@ -2,7 +2,7 @@ import PageNav from '../components/PageNav';
 import Footer from '../components/Footer';
 import Section from '../components/Section';
 import { Button } from '@/components/ui/button';
-import { Children, useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import api from '../api/axios';
 import { Spinner } from '../components/ui/spinner';
 import ClassCard from '../components/ClassCard';

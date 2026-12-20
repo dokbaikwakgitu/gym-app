@@ -1,7 +1,5 @@
-import { useMembership } from '@/context/MembershipContext';
 import { Spinner } from './ui/spinner';
 import { useEffect, useState } from 'react';
-import api from '@/api/axios';
 import { useBooking } from '@/context/BookingContext';
 
 const STATUS_STYLES = {

@@ -11,8 +11,7 @@ import { Label } from './ui/label';
 import { Input } from './ui/input';
 import { useLocation } from '@/context/LocationContext';
 import api from '@/api/axios';
-//if (selecteId && open
-//if null && closed
+
 
 const CLASS_FIELDS = [
   { name: 'name', label: 'Class Name', type: 'text' },

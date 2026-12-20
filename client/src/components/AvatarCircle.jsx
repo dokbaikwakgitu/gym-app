@@ -4,7 +4,6 @@ import {
   DropdownMenu,
   DropdownMenuItem,
 } from './ui/dropdown-menu.jsx';
-import { Button } from './ui/button.jsx';
 import { Avatar, AvatarImage, AvatarFallback } from './ui/avatar';
 import { useAuth } from '@/context/AuthContext.jsx';
 import { useLocation, useNavigate } from 'react-router-dom';

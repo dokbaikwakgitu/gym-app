@@ -1,12 +1,9 @@
 import {
   Dialog,
-  DialogClose,
   DialogContent,
-  DialogTrigger,
   DialogTitle,
   DialogHeader,
   DialogDescription,
-  DialogFooter,
 } from '../components/ui/dialog';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
@@ -26,7 +23,7 @@ function LoginDialog({ open, onOpenChange, setUser }) {
   });
   const [err, setErr] = useState('');
   const [isLoading, setIsLoading] = useState(false);
-  const { isSignupOpen, setIsSignupOpen, setIsLoginOpen } = useAuth();
+  const { setIsSignupOpen, setIsLoginOpen } = useAuth();
 
   function handleChange(e) {
     const { name, value } = e.target;

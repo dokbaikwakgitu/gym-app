@@ -2,7 +2,7 @@ import PlanSection from '@/components/PlanSection';
 import Section from '@/components/Section';
 import { Spinner } from '@/components/ui/spinner';
 import { usePlan } from '@/context/PlanContext';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import api from '@/api/axios';
 import AdminEditPlansDialog from '@/components/AdminEditPlansDialog';
@@ -11,7 +11,7 @@ function AdminPlans() {
   const { isLoading, plan, err, fetchPlan } = usePlan();
   const [active, setActive] = useState('month');
   const [selectedPlan, setSelectedPlan] = useState(null);
-  const [deleteErr, setDeleteErr] = useState('');
+  const [setDeleteErr] = useState('');
   const [isDeleted, setIsDeleted] = useState(false);
 
   async function handleDelete(id) {

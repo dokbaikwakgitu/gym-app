@@ -1,10 +1,7 @@
-import { NavLink } from 'react-router-dom';
 import Logo from './Logo.jsx';
 import { Button } from './ui/button.jsx';
-import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import AdminNav from './AdminNav.jsx';
-import LoginDialog from '../pages/LoginDialog.jsx';
 import AdminModeToggle from './AdminModeToggle';
 
 import { useAuth } from '@/context/AuthContext.jsx';

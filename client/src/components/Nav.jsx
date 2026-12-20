@@ -23,4 +23,3 @@ function Nav({ className }) {
 }
 
 export default Nav;
-// className="flex flex-col gap-4 p-4 lg:hidden"

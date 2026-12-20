@@ -4,7 +4,7 @@ import { NavLink } from 'react-router-dom';
 import Footer from '@/components/Footer';
 import { Outlet } from 'react-router-dom';
 
-function MyBooking({ isActive }) {
+function MyBooking() {
   return (
     <main className="min-h-screen flex flex-col bg-accent">
       <PageNav />

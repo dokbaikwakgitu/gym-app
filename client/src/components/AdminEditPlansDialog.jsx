@@ -2,7 +2,6 @@ import {
   Dialog,
   DialogTitle,
   DialogContent,
-  DialogDescription,
   DialogHeader,
 } from '@/components/ui/dialog';
 import { Label } from './ui/label';

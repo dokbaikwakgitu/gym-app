@@ -1,7 +1,5 @@
-import { NavLink } from 'react-router-dom';
 import Logo from './Logo.jsx';
 import { Button } from './ui/button.jsx';
-import { Menu, X } from 'lucide-react';
 import { useState } from 'react';
 import Nav from './Nav.jsx';
 import LoginDialog from '../pages/LoginDialog.jsx';
@@ -13,7 +11,6 @@ import SignupDialog from '@/pages/SignupDialog.jsx';
 
 function PageNav() {
   const [isOpen, setIsOpen] = useState(false);
-  // const [isLoginOpen, setIsLoginOpen] = useState(false);
 
   const { user, setUser, isLoading, isLoginOpen, setIsLoginOpen } = useAuth();
 

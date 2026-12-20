@@ -1,7 +1,7 @@
 import { useClasses } from '@/hooks/useClasses';
 import { Spinner } from '@/components/ui/spinner';
 import Section from '@/components/Section';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import api from '@/api/axios';
 import AdminClassTable from '@/components/AdminClassTable';
 import AdminCreateClassDialog from '@/components/AdminCreateClassDialog';

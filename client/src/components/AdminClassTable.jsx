@@ -7,9 +7,6 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { Button } from './ui/button';
-import { useClasses } from '@/hooks/useClasses';
-import { useState } from 'react';
-import AdminUpdateClassDialog from './AdminUpdateClassDialog';
 
 function AdminClassTable({
   deleteId,
