@@ -9,7 +9,7 @@ import RevenueChart from './RevenueChart';
 
 function AdminDashboard() {
   const [err, setErr] = useState('');
-  const [isLoading, setIsLoading] = useState(false);
+  // const [isLoading, setIsLoading] = useState(false);
   const [stat, setAdminStats] = useState(null);
 
   const [searchParams, setSearchParams] = useSearchParams();
@@ -19,14 +19,14 @@ function AdminDashboard() {
   useEffect(() => {
     async function fetchAdminStats() {
       try {
-        setIsLoading(true);
+        // setIsLoading(true);
         setErr('');
         const res = await api.get('/stats', { params: { month, year } });
         setAdminStats(res.data.data);
       } catch (error) {
         setErr(error.response?.data.message || 'something gone wrong!!');
       } finally {
-        setIsLoading(false);
+        // setIsLoading(false);
       }
     }
 
@@ -40,7 +40,12 @@ function AdminDashboard() {
   };
 
   if (err) return <p className="text-red-600">{err}</p>;
-  if (!stat) return <Spinner className="size-7" />;
+  if (!stat)
+    return (
+      <Section className="min-h-[70vh] flex items-center justify-center">
+        <Spinner className="size-12" />
+      </Section>
+    );
 
   const statCard = [
     { id: 1, title: 'Active Members', value: stat.activeMemberships },
